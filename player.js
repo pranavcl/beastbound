@@ -1,8 +1,8 @@
 /* global stroke fill strokeWeight rect createCanvas background */
 
-function Player() {
-  this.x = 400;
-  this.y = 400;
+function Player(x, y) {
+  this.x = x;
+  this.y = y;
   this.width = 32;
   this.height = 32;
   this.hspd = 0;

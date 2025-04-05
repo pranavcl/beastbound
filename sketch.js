@@ -3,13 +3,9 @@
 var WINDOW_WIDTH = 960;
 var WINDOW_HEIGHT = 720;
 
-var player = new Player();
-var animal = new Animal();
-var camera = new Camera(0, 0);
+var player, animal, camera;
 
 var gameObjects = [];
-gameObjects.push(player);
-gameObjects.push(animal);
 
 var keys = {
   left: false,
@@ -20,10 +16,19 @@ var keys = {
 
 function setup() {
   createCanvas(WINDOW_WIDTH, WINDOW_HEIGHT);
+  
+  player = new Player(WINDOW_WIDTH/2 - 16, WINDOW_HEIGHT/2 - 16);
+  camera = new Camera(0, 0);
+  animal = new Animal(300, 300);
+  
+  gameObjects.push(camera);
+  gameObjects.push(player);
+  gameObjects.push(animal);
 }
 
 function update() {
   player.keys = keys;
+  camera.keys = keys;
   
   for(var i = 0; i < gameObjects.length; i++) {
     gameObjects[i].update();

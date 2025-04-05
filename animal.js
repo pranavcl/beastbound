@@ -1,8 +1,8 @@
 /* global stroke fill strokeWeight rect createCanvas background */
 
-function Animal() {
-  this.x = 300;
-  this.y = 300;
+function Animal(x, y) {
+  this.x = x;
+  this.y = y;
   this.width = 32;
   this.height = 32;
   
