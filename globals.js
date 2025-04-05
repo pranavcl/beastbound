@@ -22,3 +22,11 @@ var WINDOW_COLOR = "#90A959";
 var ALERT = "WASD to move, LMB to shoot";
 var ALERTTIMER = 0;
 var ALERTEXPIRY = 3;
+
+function setAlert(msg, time) {
+  if(ALERT === "") {
+    ALERT = msg;
+    ALERTEXPIRY = time;
+    ALERTTIMER = 0;
+  }
+}

@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount*/
+/* global stroke fill strokeWeight rect createCanvas background noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert ALERT ALERTEXPIRY ALERTTIMER*/
 
 function Player(x, y) {
   this.x = x;
@@ -62,6 +62,14 @@ function Player(x, y) {
         }
       }
       
+      if(obj.id === "Crafting") {
+        if(isColliding(obj, this)) {
+          ALERT = "Press E to craft Basic Slingshot (1 Timber + 2 Leaves)";
+          ALERTEXPIRY = 0.1;
+          ALERTTIMER = 0;
+        }
+      }
+      
       if(obj.id === "Animal") {
         if(isColliding(obj, this) && obj.wpncooldowntimer > (obj.wpncooldown * frameRate())) {
           this.hp -= obj.wpndmg;
@@ -88,8 +96,13 @@ function Player(x, y) {
 }
 
 function shootBullet(player, gameObjects, camera) {
-  if(player.wpncooldowntimer < frameRate() * player.wpncooldown || player.wpnammo <= 0)
+  if(player.wpncooldowntimer < frameRate() * player.wpncooldown)
     return;
+  
+  if(player.wpnammo <= 0) {
+    setAlert("You are out of ammo!", 0.5);
+    return;
+  }
   
   const maxSpd = player.wpnspeed;
 
