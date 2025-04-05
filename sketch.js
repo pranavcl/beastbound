@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert*/
+/* global stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert*/
 
 var player, animal, camera, ammo, crafting, alert;
 
@@ -13,6 +13,8 @@ var keys = {
   down: false,
   enter: false
 };
+
+
 
 function startGame() {
   gameObjects = [];

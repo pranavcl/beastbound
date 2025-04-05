@@ -1,6 +1,10 @@
 /* global stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert ALERT ALERTEXPIRY ALERTTIMER*/
 
-let kenny_sf = loadImage("Kenny_stand_forward.png");
+var kenny_sf;
+
+function preload(){
+  kenny_sf = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_stand_forward.png?1743844513814");
+}
 
 function Player(x, y) {
   this.x = x;
