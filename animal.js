@@ -3,6 +3,7 @@
 function Animal(x, y) {
   this.x = x;
   this.y = y;
+  this.hp = 100;
   this.width = 32;
   this.height = 32;
   

@@ -7,6 +7,7 @@ function Rock(x, y, hspd, vspd) {
   this.height = 8;
   this.hspd = hspd;
   this.vspd = vspd;
+  this.power = 0;
   this.moving = true;
   
   this.update = function() {
@@ -14,11 +15,11 @@ function Rock(x, y, hspd, vspd) {
       this.x += this.hspd;
       this.y += this.vspd;
       
-      this.hspd -= 0.1;
-      this.vspd -= 0.1;
+      this.hspd *= 0.98 + this.power*0.001;
+      this.vspd *= 0.98 + this.power*0.001;
       
-      if(this.hspd < 0) this.hspd = 0;
-      if(this.vspd < 0) this.vspd = 0;
+      if(this.hspd < 0.5 && this.hspd > 0.5) this.hspd = 0;
+      if(this.vspd < 0.5 && this.vspd > 0.5) this.vspd = 0;
       
       if(this.hspd == 0 && this.vspd == 0) this.moving = false;
     }

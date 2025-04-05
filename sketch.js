@@ -71,34 +71,20 @@ function keyReleased(event) {
 }
 
 function mouseClicked(event) {
-  /*var maxSpd = 8;
-  
-  var angle = Math.atan2(mouseY - player.y, mouseX - player.x) / Math.PI * 180;
-  
-  console.log(angle);
-  
-  var hspeed = Math.cos(angle/180*Math.PI)*maxSpd;
-  var vspeed = Math.sin(angle/180*Math.PI)*maxSpd;
+  const maxSpd = 8;
 
-  var rock = new Rock(player.x, player.y, hspeed, vspeed);
-  gameObjects.push(rock);*/
-  
-  const desiredSpeed = 8; // Set the speed of the rock
+  const dx = mouseX - (player.x - camera.x);
+  const dy = mouseY - (player.y - camera.y);
 
-  // Calculate direction vector
-  const dx = mouseX - player.x;
-  const dy = mouseY - player.y;
-
-  // Calculate magnitude (length) of the vector
   const length = Math.sqrt(dx * dx + dy * dy);
 
-  // Normalize the direction vector and scale it by desired speed
-  const hspeed = (dx / length) * desiredSpeed;
-  const vspeed = (dy / length) * desiredSpeed;
+  if (length !== 0) {
+    const hspeed = (dx / length) * maxSpd;
+    const vspeed = (dy / length) * maxSpd;
 
-  // Create a new rock with the calculated speeds
-  var rock = new Rock(player.x, player.y, hspeed, vspeed);
-  gameObjects.push(rock);
+    var rock = new Rock(player.x + player.width/2, player.y + player.height/2w, hspeed, vspeed);
+    gameObjects.push(rock);
+  }
 }
 
 function draw() {
