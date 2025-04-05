@@ -12,22 +12,21 @@ function Animal(x, y) {
   this.width = 32;
   this.height = 32;
   
-  this.maxspd = 4;
+  this.maxspd = 2;
   this.wpndmg = 20;
   this.wpncooldown = 0.5;
   this.wpncooldowntimer = 0;
   
   this.update = function(gameObjects) {
     this.wpncooldowntimer++;
-    console.log(this.height);
     
     for(var i = 0; i < gameObjects.length; i++) {
       var obj = gameObjects[i];
       
-      if(obj.id !== "Player") return;
+      if(obj.id !== "Player") continue;
       
-      const dx = this.x - obj.x;
-      const dy = this.y - obj.y;
+      const dx = obj.x - this.x;
+      const dy = obj.y - this.y;
 
       const length = Math.sqrt(dx * dx + dy * dy);
 

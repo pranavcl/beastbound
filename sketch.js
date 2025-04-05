@@ -20,7 +20,7 @@ function setup() {
   
   player = new Player(WINDOW_WIDTH/2 - 16, WINDOW_HEIGHT/2 - 16);
   camera = new Camera(0, 0);
-  animal = new Animal(300, 300);
+  animal = new Animal(0, 0);
   ammo = new Ammo(100, 600);
   
   gameObjects.push(camera);
