@@ -1,10 +1,10 @@
-/* global stroke fill strokeWeight rect createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet */
+/* global stroke fill strokeWeight rect createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo */
 
 var WINDOW_WIDTH = 960;
 var WINDOW_HEIGHT = 720;
 var WINDOW_COLOR = "#90A959";
 
-var player, animal, camera;
+var player, animal, camera, ammo;
 
 var gameObjects = [];
 
@@ -21,10 +21,12 @@ function setup() {
   player = new Player(WINDOW_WIDTH/2 - 16, WINDOW_HEIGHT/2 - 16);
   camera = new Camera(0, 0);
   animal = new Animal(300, 300);
+  ammo = new Ammo(100, 600);
   
   gameObjects.push(camera);
-  gameObjects.push(player);
   gameObjects.push(animal);
+  gameObjects.push(ammo);
+  gameObjects.push(player);
 }
 
 function update() {
@@ -32,7 +34,7 @@ function update() {
   camera.keys = keys;
   
   for(var i = 0; i < gameObjects.length; i++) {
-    gameObjects[i].update();
+    gameObjects[i].update(gameObjects);
   }
 }
 

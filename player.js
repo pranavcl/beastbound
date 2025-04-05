@@ -3,6 +3,7 @@
 function Player(x, y) {
   this.x = x;
   this.y = y;
+  this.id = "Player";
   this.width = 32;
   this.height = 32;
   this.hspd = 0;
