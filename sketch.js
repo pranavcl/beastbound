@@ -6,7 +6,8 @@ var gameObjects;
 
 var gameOver = new GameOver();
 
-var regionArray = ["Scrubs"];
+var regionArray = ["Plains", "Desert", "Forest", "Tundra", "Underworld"];
+var inventoryArray = ["Timber", "Leaves", "Leather", "Rope", "Springs", "Metal Scraps"];
 
 var keys = {
   left: false,
@@ -160,8 +161,12 @@ function draw() {
     var inventory = "Inventory\n\n";
     
     for(var i = 0; i < player.inventory.length; i++) {
-      
+      inventory += inventoryArray[i] + ": " + player.inventory[i] + "\n";
     }
+    
+    textAlign(RIGHT, BASELINE);
+    text(inventory, 900, 20);
+    textAlign(RIGHT, BASELINE);
     
     alert.draw();
   }
