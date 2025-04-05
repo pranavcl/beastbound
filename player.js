@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState */
+/* global stroke fill strokeWeight rect createCanvas background noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor*/
 
 function Player(x, y) {
   this.x = x;
@@ -23,7 +23,9 @@ function Player(x, y) {
 
   this.update = function(gameObjects) {
     if(this.hp <= 0)
-      gameState = "game_over"
+      gameState = "game_over";
+    
+    maxArmor = this.armor;
     
     this.wpncooldowntimer++;
     
@@ -97,6 +99,9 @@ function shootBullet(player, gameObjects, camera) {
 
     var rock = new Rock(player.x + player.width/2, player.y + player.height/2, hspeed, vspeed, player.wpnpower, player.wpndmg);
     gameObjects.push(rock);
+    
+    score++;
+    rocksThrown++;
   }
   
   player.wpncooldowntimer = 0;

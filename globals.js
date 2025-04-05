@@ -5,17 +5,9 @@ function isColliding(obj, other) {
          obj.y < other.y + other.height;
 }
 
-var gameState = "game";
-var gameObjects = [];
-
-function startGame() {
-  player = new Player(WINDOW_WIDTH/2 - 16, WINDOW_HEIGHT/2 - 16);
-  camera = new Camera(0, 0);
-  animal = new Animal(0, 0, "Wild Monkey");
-  ammo = new Ammo(100, 600);
-  
-  gameObjects.push(camera);
-  gameObjects.push(animal);
-  gameObjects.push(ammo);
-  gameObjects.push(player);
-}
+var animalsKilled = 0;
+var score = 0;
+var rocksThrown = 0;
+var weaponsUnlocked = 0;
+var enemiesUnlocked = 0;
+var maxArmor = 0;

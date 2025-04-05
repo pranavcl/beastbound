@@ -1,4 +1,4 @@
-/* global fill rect noStroke isColliding */
+/* global fill rect noStroke isColliding score*/
 
 function Rock(x, y, hspd, vspd, power, damage) {
   this.x = x;
@@ -23,8 +23,13 @@ function Rock(x, y, hspd, vspd, power, damage) {
         obj.hp -= this.damage;
         this.useless = true;
         
-        if(obj.hp <= 0)
+        if(obj.hp <= 0) {
           gameObjects.splice(i, 1);
+          score += 10;
+        }
+        else {
+          score += 5;
+        }
       }
     }
     

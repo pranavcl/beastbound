@@ -1,10 +1,12 @@
-/* global stroke fill strokeWeight rect createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver gameObjects startGame*/
+/* global stroke fill strokeWeight rect createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver*/
 
 var WINDOW_WIDTH = 960;
 var WINDOW_HEIGHT = 720;
 var WINDOW_COLOR = "#90A959";
 
 var player, animal, camera, ammo;
+
+var gameObjects;
 
 var gameOver = new GameOver();
 
@@ -13,8 +15,26 @@ var keys = {
   right: false,
   up: false,
   down: false,
-  pressed: false
+  enter: false
 };
+
+function startGame() {
+  gameObjects = [];
+  
+  player = new Player(WINDOW_WIDTH/2 - 16, WINDOW_HEIGHT/2 - 16);
+  camera = new Camera(0, 0);
+  animal = new Animal(0, 0, "Wild Monkey");
+  ammo = new Ammo(100, 600);
+  
+  gameObjects.push(camera);
+  gameObjects.push(animal);
+  gameObjects.push(ammo);
+  gameObjects.push(player);
+  
+  textSize(12);
+  
+  gameState = "game";
+}
 
 function setup() {
   createCanvas(WINDOW_WIDTH, WINDOW_HEIGHT);
@@ -30,6 +50,10 @@ function update() {
       for(var i = 0; i < gameObjects.length; i++) {
         gameObjects[i].update(gameObjects);
     }
+  }
+  if(gameState === "game_over") {
+    gameOver.keys = keys;
+    gameOver.update();
   }
 }
 
@@ -49,6 +73,9 @@ function keyPressed(event) {
     case 87: //w
       keys.up = true;
       break;
+    case 13: //enter
+      keys.enter = true;
+      break;
   }
 }
 
@@ -67,6 +94,9 @@ function keyReleased(event) {
       break;
     case 87: //w
       keys.up = false;
+      break;
+    case 13: //enter
+      keys.enter = false;
       break;
   }
 }
