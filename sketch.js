@@ -45,9 +45,8 @@ function startGame() {
   gameObjects.push(crafting);
   //gameObjects.push(animal);
   gameObjects.push(player);
-  gameObjects.push(alert);
   
-  ALERTS = [];
+  ALERTS = [{msg: "WASD to move, LMB to shoot", timer: 0, expiry: 3, priority: 1, id: "tips"}];
   
   animalsKilled = 0;
   score = 0;
@@ -82,6 +81,8 @@ function update() {
       for(var i = 0; i < gameObjects.length; i++) {
         gameObjects[i].update(gameObjects);
     }
+    
+    alert.update();
   }
   if(gameState === "game_over") {
     gameOver.keys = keys;
@@ -153,6 +154,8 @@ function draw() {
     textSize(14);
     text("X: " + player.x + " | Y: " + player.y + "\nRegion: " + player.region + " (" + regionArray[player.region] + ")" + "\n\nEXP: " + exp + "\nHP: " + player.hp + "\nArmor: " + player.armor + "\n\nWeapon: " + player.weapon + "\nWeapon Ammo: " + player.wpnammo + ((player.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + player.wpnpower + "\nWeapon Speed: " + player.wpnspeed + "\nWeapon Cooldown: " + player.wpncooldown + "\nWeapon Damage: " + player.wpndmg, 10, 20);
     textSize(11);
+    
+    alert.draw();
   }
   else if(gameState == "game_over") {
     gameOver.draw();

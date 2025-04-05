@@ -1,4 +1,4 @@
-/*global WINDOW_WIDTH WINDOW_HEIGHT ALERT ALERTTIMER ALERTEXPIRY text textAlign CENTER LEFT BASELINE textSize fill rect frameRate ALERTS*/
+/*global WINDOW_WIDTH WINDOW_HEIGHT ALERT ALERTTIMER ALERTEXPIRY text textAlign CENTER LEFT BASELINE textSize fill rect frameRate ALERTS stroke strokeWeight*/
 
 function Alert() {
   this.x = WINDOW_WIDTH/2;
@@ -18,7 +18,7 @@ function Alert() {
     
     ALERTS[this.impAlertIndex].timer++;
     
-    if(ALERTS[this.impAlertIndex].timer > ALERTS[this.impAlertIndex].priority*frameRate()) {
+    if(ALERTS[this.impAlertIndex].timer > ALERTS[this.impAlertIndex].expiry * frameRate()) {
       ALERTS.splice(this.impAlertIndex, 1);
     }
   }
@@ -27,6 +27,8 @@ function Alert() {
     if (ALERTS[this.impAlertIndex] == undefined) return;
     
     fill(0, 0, 0, 125);
+    strokeWeight(1);
+    stroke(0);
     rect(0, WINDOW_HEIGHT/2 - this.fontSize*1.5, WINDOW_WIDTH, this.fontSize*3);
     
     textSize(this.fontSize);

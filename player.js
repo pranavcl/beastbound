@@ -108,20 +108,12 @@ function Player(x, y) {
       
       if(obj.id === "Ammo") {
         if(isColliding(obj, this)) {
-          var rocks = parseInt(Math.random()*10+1);
+          var rocks = parseInt(Math.random()*9+2);
           this.wpnammo += rocks;
           gameObjects.splice(i, 1);
           setAlert("+" + rocks + " rocks", 1, 1, "rocksAlert");
           removeAlert("outOfAmmoAlert");
           score += 3; exp += 3;
-        }
-      }
-      
-      if(obj.id === "Crafting") {
-        if(isColliding(obj, this)) {          
-          setAlert("Press E to craft Basic Slingshot (1 Timber + 2 Leaves)", 9999, 1, "craftingAlert");
-        } else {
-          removeAlert("craftingAlert");
         }
       }
       

@@ -1,4 +1,4 @@
-/*global rect fill text noStroke stroke strokeWeight textAlign CENTER LEFT BASELINE*/
+/*global rect fill text noStroke stroke strokeWeight textAlign CENTER LEFT BASELINE isColliding setAlert removeAlert*/
 
 function Crafting(x, y) {
   this.x = x;
@@ -7,8 +7,18 @@ function Crafting(x, y) {
   this.height = 72;
   this.id = "Crafting";
   
-  this.update = function() {
-    
+  this.update = function(gameObjects) {
+    for(var i = 0; i < gameObjects.length; i++) {
+      var obj = gameObjects[i];
+      
+      if(obj.id === "Player") {
+        if(isColliding(obj, this)) {          
+          setAlert("Press E to craft Basic Slingshot (1 Timber + 2 Leaves)", 9999, 1, "craftingAlert");
+        } else {
+          removeAlert("craftingAlert");
+        }
+      }
+    }
   }
   
   this.draw = function(camera) {
