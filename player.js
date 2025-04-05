@@ -1,15 +1,19 @@
 /* global stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert ALERT ALERTEXPIRY ALERTTIMER*/
 
-var kenny_sf;
+var kenny_sf,kenny_sb,kenny_sr,kenny_sl;
 
 function preload(){
   kenny_sf = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_stand_forward.png?1743844513814");
+  kenny_sb = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_stand_backward.png?1743844502575");
+  kenny_sr = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_stand_right.png?1743844523089");
+  kenny_sl = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_stand_left.png?1743844518440");
 }
 
 function Player(x, y) {
   this.x = x;
   this.y = y;
   this.id = "Player";
+  this.facing = "forward"; // "forward", "left", "right", "backward"
   this.width = 48;
   this.height = 48;
   this.hspd = 0;
@@ -28,6 +32,27 @@ function Player(x, y) {
   this.weapon = "Hands";
 
   this.update = function(gameObjects) {
+    
+    if(this.keys.left && !this.keys.right) {
+      this.facing = "left";
+    }
+    else if(this.keys.right && !this.keys.left) {
+      this.facing = "right";
+    }
+    else if(this.keys.up && !this.keys.down) {
+      this.facing = "backward";
+    }
+    else if(this.keys.down && !this.keys.up) {
+      this.facing = "forward";
+    }
+    // When moving diagonally, prioritizing horizontal direction
+    else if(this.keys.left && this.keys.up) {
+      this.facing = "left";
+    }
+    else if(this.keys.right && this.keys.up) {
+      this.facing = "right";
+    }
+    
     if(this.hp <= 0) {
       gameState = "game_over";
       timePassed = frameCount/frameRate();
@@ -93,7 +118,7 @@ function Player(x, y) {
     stroke(0);
     fill(255);
     strokeWeight(1);
-    image(kenny_sf, this.x - camera.x, this.y - camera.y);
+    image(kenny_sf, this.x - camera.x, this.y - camera.y,48,48);
     
     fill(0);
     noStroke();
