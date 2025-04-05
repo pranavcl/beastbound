@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert images Animal WINDOW_WIDTH distance Ammo*/
+/* global stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo exp*/
 
 var regionArray = ["Scrubs"];
 
@@ -108,16 +108,20 @@ function Player(x, y) {
       
       if(obj.id === "Ammo") {
         if(isColliding(obj, this)) {
-          this.wpnammo += 10;
+          var rocks = parseInt(Math.random()*10+1);
+          this.wpnammo += rocks;
           gameObjects.splice(i, 1);
+          setAlert("+" + rocks + " rocks", 1, 1, "rocksAlert");
+          removeAlert("outOfAmmoAlert");
+          score += 3; exp += 3;
         }
       }
       
       if(obj.id === "Crafting") {
         if(isColliding(obj, this)) {          
-          setAlert("Press E to craft Basic Slingshot (1 Timber + 2 Leaves)", 9999, 1);
+          setAlert("Press E to craft Basic Slingshot (1 Timber + 2 Leaves)", 9999, 1, "craftingAlert");
         } else {
-          removeAlert()
+          removeAlert("craftingAlert");
         }
       }
       
@@ -125,7 +129,6 @@ function Player(x, y) {
         if(isColliding(obj, this) && obj.wpncooldowntimer > (obj.wpncooldown * frameRate())) {
           this.hp -= obj.wpndmg;
           obj.wpncooldowntimer = 0;
-          score += 3;
         }
       }
     }
@@ -169,10 +172,6 @@ function Player(x, y) {
         image(images.kenny_sf, this.x - camera.x, this.y - camera.y,48,48);
     }
   }
-    
-    fill(0);
-    noStroke();
-    text("X: " + this.x + " | Y: " + this.y + "\nRegion: " + this.region + " (" + regionArray[this.region] + ")" + "\n\nHP: " + this.hp + "\nArmor: " + this.armor + "\n\nWeapon: " + this.weapon + "\nWeapon Ammo: " + this.wpnammo + ((this.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + this.wpnpower + "\nWeapon Speed: " + this.wpnspeed + "\nWeapon Cooldown: " + this.wpncooldown + "\nWeapon Damage: " + this.wpndmg, 10, 20);
   }
 }
 
@@ -181,7 +180,7 @@ function shootBullet(player, gameObjects, camera) {
     return;
   
   if(player.wpnammo <= 0) {
-    setAlert("You are out of ammo!", 0.5);
+    setAlert("You are out of ammo!", 0.5, 10, "outOfAmmoAlert");
     return;
   }
   
@@ -199,7 +198,7 @@ function shootBullet(player, gameObjects, camera) {
     var rock = new Rock(player.x + player.width/2, player.y + player.height/2, hspeed, vspeed, player.wpnpower, player.wpndmg);
     gameObjects.push(rock);
     
-    score++;
+    score++; exp++;
     rocksThrown++;
   }
   
