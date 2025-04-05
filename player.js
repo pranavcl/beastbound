@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background noStroke text mouseX mouseY Rock frameRate isColliding frameRate */
+/* global stroke fill strokeWeight rect createCanvas background noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState */
 
 function Player(x, y) {
   this.x = x;
@@ -22,6 +22,9 @@ function Player(x, y) {
   this.weapon = "Hands";
 
   this.update = function(gameObjects) {
+    if(this.hp <= 0)
+      gameState = "game_over"
+    
     this.wpncooldowntimer++;
     
     if(this.weapon === "Hands") {
