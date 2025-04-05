@@ -1,4 +1,4 @@
-/*global rect fill text noStroke textAlign CENTER LEFT BASELINE stroke strokeWeight*/
+/*global rect fill text textSize noStroke textAlign CENTER LEFT BASELINE stroke strokeWeight*/
 
 var resourceArray = ["Timber"];
 
@@ -19,11 +19,14 @@ function Resource(x, y, type) {
       fill("#8b4513");
       stroke(0);
       strokeWeight(1);
-      rect(this.x, this.y, this.width, this.height);
+      rect(this.x - camera.x, this.y - camera.y, this.width, this.height);
       
-      fill(0);
+      fill(255);
       noStroke();
-      text(resourceArray[this.type], this.x + this.width/2, this.y + this.height*1.5);
+      textAlign(CENTER, CENTER);
+      textSize(11);
+      text(resourceArray[this.type], this.x + this.width/2 - camera.x, this.y + this.height/2 - camera.y);
+      textAlign(LEFT, BASELINE);
     }
   }
 }

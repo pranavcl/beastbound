@@ -1,6 +1,6 @@
-/* global noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp*/
+/* global noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource*/
 
-var player, animal, camera, ammo, crafting, alert;
+var player, animal, camera, ammo, crafting, alert, resource;
 
 var gameObjects;
 
@@ -39,9 +39,11 @@ function startGame() {
   ammo = new Ammo(100, 600);
   alert = new Alert();
   crafting = new Crafting(500, 600);
+  resource = new Resource(200, 200, 0);
   
   gameObjects.push(camera);
   gameObjects.push(ammo);
+  gameObjects.push(resource);
   gameObjects.push(crafting);
   //gameObjects.push(animal);
   gameObjects.push(player);
@@ -79,7 +81,7 @@ function update() {
       camera.keys = keys;
 
       for(var i = 0; i < gameObjects.length; i++) {
-        gameObjects[i].update(gameObjects);
+        gameObjects[i].update(gameObjects, player);
     }
     
     alert.update();

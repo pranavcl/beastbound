@@ -7,17 +7,11 @@ function Crafting(x, y) {
   this.height = 72;
   this.id = "Crafting";
   
-  this.update = function(gameObjects) {
-    for(var i = 0; i < gameObjects.length; i++) {
-      var obj = gameObjects[i];
-      
-      if(obj.id === "Player") {
-        if(isColliding(obj, this)) {          
-          setAlert("Press E to craft Basic Slingshot (1 Timber + 2 Leaves + 200 EXP)", 9999, 1, "craftingAlert");
-        } else {
-          removeAlert("craftingAlert");
-        }
-      }
+  this.update = function(gameObjects, player) {
+    if(isColliding(player, this)) {          
+      setAlert("Press E to craft Basic Slingshot (1 Timber + 2 Leaves + 200 EXP)", 9999, 1, "craftingAlert");
+    } else {
+      removeAlert("craftingAlert");
     }
   }
   

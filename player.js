@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo exp*/
+/* global stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo Resource exp*/
 
 var regionArray = ["Scrubs"];
 
@@ -38,7 +38,7 @@ function Player(x, y) {
     this.regiontimer++;
     
     if(this.regiontimer > this.regioncooldown*frameRate()) {
-      generateMobAmmo(gameObjects, this);
+      generateMobAmmoResource(gameObjects, this);
       this.regiontimer = 0;
     }
     
@@ -198,7 +198,7 @@ function shootBullet(player, gameObjects, camera) {
   player.wpnammo--;
 }
 
-function generateMobAmmo(gameObjects, player) {
+function generateMobAmmoResource(gameObjects, player) {
   // mob gen
   
   var animalArray = ["Wild Monkey"];
@@ -223,4 +223,12 @@ function generateMobAmmo(gameObjects, player) {
   
   var ammo = new Ammo(randomX, randomY);
   gameObjects.push(ammo);
+  
+  var randomX = Math.floor(Math.random() * (player.regionx2 - player.regionx1 + 1)) + player.regionx1;
+  var randomY = Math.floor(Math.random() * (player.regiony2 - player.regiony1 + 1)) + player.regiony1;
+  
+  if(distance(randomX, randomY, player.x, player.y) < WINDOW_WIDTH) return;
+  
+  var resource = new Resource(randomX, randomY, player.region);
+  gameObjects.push(resource);
 }
