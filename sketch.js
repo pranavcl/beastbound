@@ -32,6 +32,7 @@ function startGame() {
   
   player = new Player(WINDOW_WIDTH/2 - 24, WINDOW_HEIGHT/2 - 24);
   camera = new Camera(0, 0);
+  
   animal = new Animal(0, 0, "Wild Monkey");
   ammo = new Ammo(100, 600);
   alert = new Alert();
@@ -58,7 +59,9 @@ function startGame() {
 }
 
 function setup() {
-  createCanvas(WINDOW_WIDTH, WINDOW_HEIGHT, WEBGL);
+  var cnv = createCanvas(WINDOW_WIDTH, WINDOW_HEIGHT);
+  var ctx = cnv.drawingContext; // Get the 2D context
+  ctx.willReadFrequently = true;
   frameRate(60);
   startGame();
   

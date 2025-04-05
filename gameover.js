@@ -2,7 +2,6 @@
 
 function GameOver() {
   this.update = function() {
-    console.log(this.keys.enter);
     if(this.keys.enter)
       startGame();
   }
