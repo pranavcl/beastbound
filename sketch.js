@@ -1,7 +1,8 @@
-/* global stroke fill strokeWeight rect createCanvas background Player Animal Camera */
+/* global stroke fill strokeWeight rect createCanvas background Player Animal Camera Rock */
 
 var WINDOW_WIDTH = 960;
 var WINDOW_HEIGHT = 720;
+var WINDOW_COLOR = "#90A959";
 
 var player, animal, camera;
 
@@ -69,10 +70,25 @@ function keyReleased(event) {
   }
 }
 
+function mouseClicked(event) {
+  const desiredSpeed = 8;
+
+  const dx = mouseX - player.x;
+  const dy = mouseY - player.y;
+
+  const length = Math.sqrt(dx * dx + dy * dy);
+
+  const hspeed = (dx / length) * desiredSpeed;
+  const vspeed = (dy / length) * desiredSpeed;
+
+  var rock = new Rock(player.x, player.y, hspeed, vspeed);
+  gameObjects.push(rock);
+}
+
 function draw() {
   update();
 
-  background(200);
+  background(WINDOW_COLOR);
 
   for(var i = 0; i < gameObjects.length; i++) {
     gameObjects[i].draw(camera);
