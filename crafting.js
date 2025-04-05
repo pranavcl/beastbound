@@ -9,7 +9,7 @@ function Crafting(x, y) {
   
   this.update = function(gameObjects, player) {
     if(isColliding(player, this)) {          
-      setAlert("Press E to craft Basic Slingshot (1 Timber + 2 Leaves + 200 EXP)", 9999, 1, "craftingAlert");
+      setAlert("Press E to craft Basic Slingshot (3 Timber + 2 Leaves + 200 EXP)", 9999, 1, "craftingAlert");
     } else {
       removeAlert("craftingAlert");
     }

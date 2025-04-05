@@ -240,7 +240,7 @@ function generateMobAmmoResource(gameObjects, player) {
   var resource;
   
   if(player.region === 0)
-    resource = new Resource(randomX, randomY, parseInt(1 + Math.random()));
+    resource = new Resource(randomX, randomY, Math.round(Math.random()));
   else
     resource = new Resource(randomX, randomY, player.region);
   
