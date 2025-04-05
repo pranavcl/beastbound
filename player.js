@@ -14,6 +14,9 @@ function Player(x, y) {
   this.armor = 0;
   this.wpncooldowntimer = frameRate();
   this.wpnammo = 0;
+  
+  this.region = 0;
+  
   this.keys = {
     left: false,
     right: false,
