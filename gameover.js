@@ -1,4 +1,4 @@
-/*global background textSize fill text startGame animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount frameRate timePassedMins timePassedSecs*/
+/*global background textSize fill textAlign text startGame animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount frameRate timePassedMins timePassedSecs WINDOW_WIDTH WINDOW_HEIGHT CENTER LEFT BASELINE*/
 
 function GameOver() {
   this.update = function() {
@@ -12,6 +12,8 @@ function GameOver() {
     textSize(36);
     fill(255);
     
-    text("Game Over!\n\nAnimals Killed: " + animalsKilled + "\nRocks thrown: " + rocksThrown + "\nWeapons Unlocked: " + weaponsUnlocked + "/10" + "\nAnimals Unlocked: " + enemiesUnlocked + "/10" + "\nMax. armor: " + maxArmor + "\nTime passed: " + timePassedMins + "m " + timePassedSecs + "s" + "\nFinal Score: " + score + "\n\nPress ENTER to return to main menu", 32, 64);
+    textAlign(CENTER, CENTER);
+    text("Game Over!\n\nAnimals Killed: " + animalsKilled + "\nRocks thrown: " + rocksThrown + "\nWeapons Unlocked: " + weaponsUnlocked + "/10" + "\nAnimals Unlocked: " + enemiesUnlocked + "/10" + "\nMax. armor: " + maxArmor + "\nTime passed: " + timePassedMins + "m " + timePassedSecs + "s" + "\nFinal Score: " + score + "\n\nPress ENTER to return to main menu", WINDOW_WIDTH/2, WINDOW_HEIGHT/2);
+    textAlign(LEFT, BASELINE);
   }
 }

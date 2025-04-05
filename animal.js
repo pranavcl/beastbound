@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background noStroke text*/
+/* global stroke fill strokeWeight rect createCanvas background noStroke text textAlign CENTER LEFT*/
 
 function Animal(x, y, type) {
   this.id = "Animal";
@@ -57,7 +57,9 @@ function Animal(x, y, type) {
     noStroke();
     fill(0);
     rect(this.x - 8 - camera.x, this.y - 16 - camera.y, this.width + 16, 8);
-    text(this.type, this.x - this.width/2 - camera.x, this.y - camera.y + this.width*(3/2));
+    textAlign(CENTER);
+    text(this.type, this.x + this.width/2 - camera.x, this.y - camera.y + this.width*(3/2));
+    textAlign(LEFT);
     
     stroke(0);
     strokeWeight(1);

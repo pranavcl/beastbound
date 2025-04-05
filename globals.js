@@ -14,3 +14,7 @@ var maxArmor = 0;
 var timePassed = 0;
 var timePassedMins = 0;
 var timePassedSecs = 0;
+
+var WINDOW_WIDTH = 960;
+var WINDOW_HEIGHT = 720;
+var WINDOW_COLOR = "#90A959";

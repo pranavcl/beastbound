@@ -1,4 +1,4 @@
-/*global rect fill text noStroke stroke strokeWeight*/
+/*global rect fill text noStroke stroke strokeWeight textAlign CENTER LEFT BASELINE*/
 
 function Crafting(x, y) {
   this.x = x;
@@ -18,7 +18,8 @@ function Crafting(x, y) {
     rect(this.x - camera.x, this.y - camera.y, this.width, this.height);
     fill(0);
     noStroke();
-    textAlign(CENTER);
-    text("Crafting\nTable", this.x - camera.x, this.y - camera.y);
+    textAlign(CENTER, CENTER);
+    text("Crafting\nTable", this.x - camera.x + this.width/2, this.y - camera.y + this.height/2);
+    textAlign(LEFT, BASELINE);
   }
 }
