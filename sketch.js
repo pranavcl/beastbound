@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor*/
+/* global stroke fill strokeWeight rect createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount*/
 
 var WINDOW_WIDTH = 960;
 var WINDOW_HEIGHT = 720;
@@ -21,7 +21,7 @@ var keys = {
 function startGame() {
   gameObjects = [];
   
-  player = new Player(WINDOW_WIDTH/2 - 16, WINDOW_HEIGHT/2 - 16);
+  player = new Player(WINDOW_WIDTH/2 - 24, WINDOW_HEIGHT/2 - 24);
   camera = new Camera(0, 0);
   animal = new Animal(0, 0, "Wild Monkey");
   ammo = new Ammo(100, 600);
@@ -37,6 +37,7 @@ function startGame() {
   weaponsUnlocked = 0;
   enemiesUnlocked = 0;
   maxArmor = 0;
+  frameCount = 0;
   
   textSize(12);
   

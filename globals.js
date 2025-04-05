@@ -11,3 +11,6 @@ var rocksThrown = 0;
 var weaponsUnlocked = 0;
 var enemiesUnlocked = 0;
 var maxArmor = 0;
+var timePassed = 0;
+var timePassedMins = 0;
+var timePassedSecs = 0;

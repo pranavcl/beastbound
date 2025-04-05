@@ -1,11 +1,11 @@
-/* global stroke fill strokeWeight rect createCanvas background noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor*/
+/* global stroke fill strokeWeight rect createCanvas background noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount*/
 
 function Player(x, y) {
   this.x = x;
   this.y = y;
   this.id = "Player";
-  this.width = 32;
-  this.height = 32;
+  this.width = 48;
+  this.height = 48;
   this.hspd = 0;
   this.vspd = 0;
   this.hp = 100;
@@ -22,8 +22,12 @@ function Player(x, y) {
   this.weapon = "Hands";
 
   this.update = function(gameObjects) {
-    if(this.hp <= 0)
+    if(this.hp <= 0) {
       gameState = "game_over";
+      timePassed = frameCount/frameRate();
+      timePassedMins = parseInt(timePassed/60);
+      timePassedSecs = parseInt(timePassed%60);
+    }
     
     maxArmor = this.armor;
     
