@@ -17,17 +17,22 @@ function Player() {
   this.update = function() {
     if(this.keys.left) this.hspd = -4;
     if(this.keys.right) this.hspd = 4;
+    
+    if((!this.keys.left && !this.keys.right) || (this.keys.left && this.keys.right)) this.hspd = 0;
+    
     if(this.keys.up) this.vspd = -4;
     if(this.keys.down) this.vspd = 4;
+    
+    if((!this.keys.up && !this.keys.down) || (this.keys.up && this.keys.down)) this.vspd = 0;
     
     this.x += this.hspd;
     this.y += this.vspd;
   }
 
-  this.draw = function() {
+  this.draw = function(camera) {
     stroke(0);
     fill(255);
     strokeWeight(1);
-    rect(this.x, this.y, this.width, this.height);
+    rect(this.x - camera.x, this.y - camera.y, this.width, this.height);
   }
 }
