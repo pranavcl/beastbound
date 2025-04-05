@@ -1,6 +1,6 @@
-/* global stroke fill strokeWeight rect createCanvas background noStroke */
+/* global stroke fill strokeWeight rect createCanvas background noStroke text*/
 
-function Animal(x, y) {
+function Animal(x, y, type) {
   this.id = "Animal";
   this.x = x;
   this.y = y;
@@ -11,11 +11,15 @@ function Animal(x, y) {
   this.maxhp = 100;
   this.width = 32;
   this.height = 32;
+  this.type = type;
   
-  this.maxspd = 2;
-  this.wpndmg = 20;
-  this.wpncooldown = 0.5;
-  this.wpncooldowntimer = 0;
+  if(this.type == "Wild Monkey") {
+    this.maxspd = 2;
+    this.wpndmg = 20;
+    this.wpncooldown = 0.5;
+    this.wpncooldowntimer = 0;
+  }
+ 
   
   this.update = function(gameObjects) {
     this.wpncooldowntimer++;
@@ -33,8 +37,6 @@ function Animal(x, y) {
       if (length !== 0) {
         this.hspd = (dx / length) * this.maxspd;
         this.vspd = (dy / length) * this.maxspd;
-        
-        console.log(this.hspd + "|" + this.vspd);
       }
     }
     
@@ -55,6 +57,7 @@ function Animal(x, y) {
     noStroke();
     fill(0);
     rect(this.x - 8 - camera.x, this.y - 16 - camera.y, this.width + 16, 8);
+    text(this.type, this.x - this.width/2 - camera.x, this.y - camera.y + this.width*(3/2));
     
     stroke(0);
     strokeWeight(1);

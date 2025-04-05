@@ -4,3 +4,5 @@ function isColliding(obj, other) {
          obj.y + obj.height > other.y &&
          obj.y < other.y + other.height;
 }
+
+var gameState = "game";
