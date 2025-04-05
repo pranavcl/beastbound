@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert ALERT ALERTEXPIRY ALERTTIMER images Animal WINDOW_WIDTH distance Ammo*/
+/* global stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert images Animal WINDOW_WIDTH distance Ammo*/
 
 var regionArray = ["Scrubs"];
 
@@ -114,10 +114,10 @@ function Player(x, y) {
       }
       
       if(obj.id === "Crafting") {
-        if(isColliding(obj, this)) {
-          ALERT = "Press E to craft Basic Slingshot (1 Timber + 2 Leaves)";
-          ALERTEXPIRY = 0.1;
-          ALERTTIMER = 0;
+        if(isColliding(obj, this)) {          
+          setAlert("Press E to craft Basic Slingshot (1 Timber + 2 Leaves)", 9999, 1);
+        } else {
+          removeAlert()
         }
       }
       

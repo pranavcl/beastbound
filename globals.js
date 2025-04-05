@@ -27,12 +27,18 @@ var ALERT = "WASD to move, LMB to shoot";
 var ALERTTIMER = 0;
 var ALERTEXPIRY = 3;
 
+var ALERTS = [{msg: "WASD to move, LMB to shoot", timer: 0, expiry: 3, priority: 1}];
+
 var images = {};
 
-function setAlert(msg, time) {
-  if(ALERT === "") {
-    ALERT = msg;
-    ALERTEXPIRY = time;
-    ALERTTIMER = 0;
-  }
+function setAlert(msg, exp, priority) {  
+  for(var i = 0; i < ALERTS.length; i++)
+    if(ALERTS[i].msg == msg) return;
+  
+  ALERTS.push({
+    msg: msg,
+    timer: 0,
+    expiry: exp,
+    priority: priority
+  });
 }
