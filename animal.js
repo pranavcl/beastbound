@@ -14,13 +14,13 @@ function Animal(x, y, type) {
   this.type = type;
   
   if(this.type == "Wild Monkey") {
-    this.maxspd = 2;
+    this.maxspd = 4;
     this.wpndmg = 20;
     this.wpncooldown = 0.5;
     this.wpncooldowntimer = 0;
     this.width = 48;
     this.height = 48;
-    this.vision = 400;
+    this.vision = 1000;
   }
  
   
