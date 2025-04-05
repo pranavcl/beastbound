@@ -5,14 +5,10 @@ function Ammo(x, y) {
   this.y = y;
   this.width = 72;
   this.height = 48;
+  this.id = "Ammo";
   
-  this.update = function(gameObjects) {
-    for(var i = 0; i < gameObjects.length; i++) {
-      var obj = gameObjects[i];
-      if(obj.id !== "Player") continue;
-      
-      if((obj.x + obj.width > this.x && obj.x + obj.width < this.x + this.width) || (obj.x < this.x + this.width ))
-    }
+  this.update = function() {
+    
   }
   
   this.draw = function(camera) {

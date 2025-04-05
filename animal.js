@@ -1,6 +1,7 @@
 /* global stroke fill strokeWeight rect createCanvas background */
 
 function Animal(x, y) {
+  this.id = "Animal";
   this.x = x;
   this.y = y;
   this.hp = 100;

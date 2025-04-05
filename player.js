@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background noStroke text mouseX mouseY Rock frameRate */
+/* global stroke fill strokeWeight rect createCanvas background noStroke text mouseX mouseY Rock frameRate isColliding */
 
 function Player(x, y) {
   this.x = x;
@@ -11,7 +11,7 @@ function Player(x, y) {
   this.hp = 100;
   this.armor = 0;
   this.wpncooldowntimer = frameRate();
-  this.wpnammo = 10;
+  this.wpnammo = 0;
   this.keys = {
     left: false,
     right: false,
@@ -21,7 +21,7 @@ function Player(x, y) {
   
   this.weapon = "Hands";
 
-  this.update = function() {
+  this.update = function(gameObjects) {
     this.wpncooldowntimer++;
     
     if(this.weapon === "Hands") {
@@ -41,6 +41,16 @@ function Player(x, y) {
     if(this.keys.down) this.vspd = this.maxspd;
     
     if((!this.keys.up && !this.keys.down) || (this.keys.up && this.keys.down)) this.vspd = 0;
+    
+    for(var i = 0; i < gameObjects.length; i++) {
+      var obj = gameObjects[i];
+      if(obj.id !== "Ammo") continue;
+      
+      if(isColliding(obj, this)) {
+        this.wpnammo += 10;
+        gameObjects.splice(i, 1);
+      }
+    }
     
     this.x += this.hspd;
     this.y += this.vspd;
