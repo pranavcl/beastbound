@@ -16,6 +16,12 @@ function Player(x, y) {
   this.wpnammo = 0;
   
   this.region = 0;
+  this.regiontimer = 0;
+  this.regioncooldown = 10;
+  this.regionx1 = 0;
+  this.regiony1 = 0;
+  this.regionx2 = 0;
+  this.regiony2 = 0;
   
   this.keys = {
     left: false,
@@ -27,6 +33,10 @@ function Player(x, y) {
   this.weapon = "Hands";
 
   this.update = function(gameObjects) {
+    this.regiontimer++;
+    
+    if(this.regiontimer > this.regioncooldown*frameRate())
+      generateMob(gameObjects);
     
     this.isMoving = (this.hspd !== 0 || this.vspd !== 0);
     
@@ -67,6 +77,15 @@ function Player(x, y) {
       this.maxspd = 4;
       this.wpncooldown = 1;
       this.wpndmg = 20;
+    }
+    
+    if(this.x >= -1000 && this.y >= -1000 && this.x <= 1000 && this.y <= 1000) {
+      this.region = 0;
+      this.regioncooldown = 10;
+      this.regionx1 = -1000;
+      this.regiony1 = -1000;
+      this.regionx2 = 1000;
+      this.regiony2 = 1000;
     }
     
     if(this.keys.left) this.hspd = -this.maxspd;
@@ -149,7 +168,7 @@ function Player(x, y) {
     
     fill(0);
     noStroke();
-    text("X: " + this.x + " | Y: " + this.y + "\n\nHP: " + this.hp + "\nArmor: " + this.armor + "\n\nWeapon: " + this.weapon + "\nWeapon Ammo: " + this.wpnammo + ((this.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + this.wpnpower + "\nWeapon Speed: " + this.wpnspeed + "\nWeapon Cooldown: " + this.wpncooldown + "\nWeapon Damage: " + this.wpndmg, 10, 20);
+    text("X: " + this.x + " | Y: " + this.y + "\nRegion: " + this.region + "\n\nHP: " + this.hp + "\nArmor: " + this.armor + "\n\nWeapon: " + this.weapon + "\nWeapon Ammo: " + this.wpnammo + ((this.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + this.wpnpower + "\nWeapon Speed: " + this.wpnspeed + "\nWeapon Cooldown: " + this.wpncooldown + "\nWeapon Damage: " + this.wpndmg, 10, 20);
   }
 }
 
@@ -182,4 +201,8 @@ function shootBullet(player, gameObjects, camera) {
   
   player.wpncooldowntimer = 0;
   player.wpnammo--;
+}
+
+function generateMob(gameObjects) {
+  
 }
