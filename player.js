@@ -16,6 +16,7 @@ function Player(x, y) {
   this.armor = 0;
   this.wpncooldowntimer = frameRate();
   this.wpnammo = 0;
+  this.resources = [];
   
   this.region = 0;
   this.regiontimer = 0;
@@ -114,6 +115,12 @@ function Player(x, y) {
           setAlert("+" + rocks + " rocks", 1, 1, "rocksAlert");
           removeAlert("outOfAmmoAlert");
           score += 3; exp += 3;
+        }
+      }
+      
+      if(obj.id === "Resource") {
+        if(isColliding(obj, this)) {
+          gameObjects.splice(i, 1);
         }
       }
       
