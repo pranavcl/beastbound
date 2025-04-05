@@ -40,6 +40,8 @@ function Player(x, y) {
 
   this.update = function(gameObjects) {
     
+    this.isMoving = (this.hspd !== 0 || this.vspd !== 0);
+    
     if(this.keys.left && !this.keys.right) {
       this.facing = "left";
     }
@@ -125,18 +127,36 @@ function Player(x, y) {
     stroke(0);
     fill(255);
     strokeWeight(1);
+    if (this.isMoving) {
+    // Use walking GIFs
     switch(this.facing) {
-    case "left":
-      image(kenny_sl, this.x - camera.x, this.y - camera.y,48,48);
-      break;
-    case "right":
-      image(kenny_sr, this.x - camera.x, this.y - camera.y,48,48);
-      break;
-    case "backward":
-      image(kenny_sb, this.x - camera.x, this.y - camera.y,48,48);
-      break;
-    default: // "forward" is the default
-      image(kenny_sf, this.x - camera.x, this.y - camera.y,48,48);
+      case "left":
+        image(kenny_wl, this.x - camera.x, this.y - camera.y,48,48);
+        break;
+      case "right":
+        image(kenny_wr, this.x - camera.x, this.y - camera.y,48,48);
+        break;
+      case "backward":
+        image(kenny_wb, this.x - camera.x, this.y - camera.y,48,48);
+        break;
+      default: // "forward" is the default
+        image(kenny_wf, this.x - camera.x, this.y - camera.y,48,48);
+    }
+  } else {
+    // Use standing sprites when not moving
+    switch(this.facing) {
+      case "left":
+        image(kenny_sl, this.x - camera.x, this.y - camera.y,48,48);
+        break;
+      case "right":
+        image(kenny_sr, this.x - camera.x, this.y - camera.y,48,48);
+        break;
+      case "backward":
+        image(kenny_sb, this.x - camera.x, this.y - camera.y,48,48);
+        break;
+      default: // "forward" is the default
+        image(kenny_sf, this.x - camera.x, this.y - camera.y,48,48);
+    }
   }
     
     fill(0);
