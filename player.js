@@ -16,7 +16,7 @@ function Player(x, y) {
   this.armor = 0;
   this.wpncooldowntimer = frameRate();
   this.wpnammo = 0;
-  this.inventory = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  this.inventory = [0, 0, 0, 0, 0, 0];
   
   this.region = 0;
   this.regiontimer = 0;
@@ -120,6 +120,7 @@ function Player(x, y) {
       
       if(obj.id === "Resource") {
         if(isColliding(obj, this)) {
+          this.inventory[obj.type]++;
           gameObjects.splice(i, 1);
         }
       }
@@ -236,6 +237,12 @@ function generateMobAmmoResource(gameObjects, player) {
   
   if(distance(randomX, randomY, player.x, player.y) < WINDOW_WIDTH) return;
   
-  var resource = new Resource(randomX, randomY, player.region);
+  var resource;
+  
+  if(player.region === 0)
+    resource = new Resource(randomX, randomY, parseInt(1 + Math.random()));
+  else
+    resource = new Resource(randomX, randomY, player.region);
+  
   gameObjects.push(resource);
 }

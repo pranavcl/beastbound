@@ -1,4 +1,4 @@
-/* global noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource*/
+/* global noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE*/
 
 var player, animal, camera, ammo, crafting, alert, resource;
 
@@ -40,11 +40,11 @@ function startGame() {
   ammo = new Ammo(100, 600);
   alert = new Alert();
   crafting = new Crafting(500, 600);
-  resource = new Resource(200, 200, 0);
+  //resource = new Resource(200, 200, 0);
   
   gameObjects.push(camera);
   gameObjects.push(ammo);
-  gameObjects.push(resource);
+  //gameObjects.push(resource);
   gameObjects.push(crafting);
   //gameObjects.push(animal);
   gameObjects.push(player);
@@ -156,17 +156,17 @@ function draw() {
     noStroke();
     textSize(14);
     text("X: " + player.x + " | Y: " + player.y + "\nRegion: " + player.region + " (" + regionArray[player.region] + ")" + "\n\nEXP: " + exp + "\nHP: " + player.hp + "\nArmor: " + player.armor + "\n\nWeapon: " + player.weapon + "\nWeapon Ammo: " + player.wpnammo + ((player.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + player.wpnpower + "\nWeapon Speed: " + player.wpnspeed + "\nWeapon Cooldown: " + player.wpncooldown + "\nWeapon Damage: " + player.wpndmg, 10, 20);
-    textSize(11);
     
     var inventory = "Inventory\n\n";
     
     for(var i = 0; i < player.inventory.length; i++) {
-      inventory += inventoryArray[i] + ": " + player.inventory[i] + "\n";
+      inventory += inventoryArray[i] + " x" + player.inventory[i] + "\n";
     }
     
     textAlign(RIGHT, BASELINE);
-    text(inventory, 900, 20);
-    textAlign(RIGHT, BASELINE);
+    text(inventory, 950, 20);
+    textAlign(LEFT, BASELINE);
+    textSize(11);
     
     alert.draw();
   }
