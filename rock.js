@@ -1,13 +1,13 @@
 /* global fill rect noStroke */
 
-function Rock(x, y, hspd, vspd) {
+function Rock(x, y, hspd, vspd, power) {
   this.x = x;
   this.y = y;
   this.width = 8;
   this.height = 8;
   this.hspd = hspd;
   this.vspd = vspd;
-  this.power = 0;
+  this.power = power;
   this.moving = true;
   
   this.update = function() {

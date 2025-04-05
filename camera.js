@@ -28,8 +28,6 @@ function Camera(x, y) {
   }
   
   this.draw = function() {
-    fill(0);
-    noStroke();
-    text("X: " + this.x + " | Y: " + this.y, 10, 20);
+    
   }
 }

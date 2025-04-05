@@ -71,7 +71,7 @@ function keyReleased(event) {
 }
 
 function mouseClicked(event) {
-  const maxSpd = 8;
+  const maxSpd = player.wpnspeed;
 
   const dx = mouseX - (player.x - camera.x);
   const dy = mouseY - (player.y - camera.y);
@@ -82,7 +82,7 @@ function mouseClicked(event) {
     const hspeed = (dx / length) * maxSpd;
     const vspeed = (dy / length) * maxSpd;
 
-    var rock = new Rock(player.x + player.width/2, player.y + player.height/2w, hspeed, vspeed);
+    var rock = new Rock(player.x + player.width/2, player.y + player.height/2, hspeed, vspeed, player.wpnpower);
     gameObjects.push(rock);
   }
 }
