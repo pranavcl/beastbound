@@ -18,3 +18,7 @@ var timePassedSecs = 0;
 var WINDOW_WIDTH = 960;
 var WINDOW_HEIGHT = 720;
 var WINDOW_COLOR = "#90A959";
+
+var ALERT = "WASD to move, LMB to shoot";
+var ALERTTIMER = 0;
+var ALERTEXPIRY = 3;
