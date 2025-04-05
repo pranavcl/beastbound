@@ -157,6 +157,12 @@ function draw() {
     text("X: " + player.x + " | Y: " + player.y + "\nRegion: " + player.region + " (" + regionArray[player.region] + ")" + "\n\nEXP: " + exp + "\nHP: " + player.hp + "\nArmor: " + player.armor + "\n\nWeapon: " + player.weapon + "\nWeapon Ammo: " + player.wpnammo + ((player.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + player.wpnpower + "\nWeapon Speed: " + player.wpnspeed + "\nWeapon Cooldown: " + player.wpncooldown + "\nWeapon Damage: " + player.wpndmg, 10, 20);
     textSize(11);
     
+    var inventory = "Inventory\n\n";
+    
+    for(var i = 0; i < player.inventory.length; i++) {
+      
+    }
+    
     alert.draw();
   }
   else if(gameState == "game_over") {
