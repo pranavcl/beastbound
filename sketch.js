@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert images*/
+/* global stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert images loadFont textFont*/
 
 var player, animal, camera, ammo, crafting, alert;
 
@@ -58,9 +58,12 @@ function startGame() {
 }
 
 function setup() {
-  createCanvas(WINDOW_WIDTH, WINDOW_HEIGHT);
+  createCanvas(WINDOW_WIDTH, WINDOW_HEIGHT, WEBGL);
   frameRate(60);
   startGame();
+  
+  var font = loadFont("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Inter_18pt-Regular.ttf?v=1743851672546");
+  textFont(font);
 }
 
 function update() {

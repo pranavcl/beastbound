@@ -60,7 +60,7 @@ function Animal(x, y, type) {
     
     noStroke();
     fill(0);
-    rect(this.x - camera.x, this.y - this.height/3 - camera.y, this.width, 8);
+    rect(this.x - camera.x - this.width/12, this.y - this.height/3 - camera.y, this.width, 8);
     
     // Name text
     textAlign(CENTER, CENTER);
@@ -77,6 +77,6 @@ function Animal(x, y, type) {
     else
       fill("#E4080A");
     
-    rect(this.x - camera.x, this.y - this.height/3 - camera.y, this.width * this.hp/this.maxhp, 8);
+    rect(this.x - camera.x - this.width/12, this.y - this.height/3 - camera.y, this.width * this.hp/this.maxhp, 8);
   }
 }
