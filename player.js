@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert ALERT ALERTEXPIRY ALERTTIMER images Animal WINDOW_WIDTH distance*/
+/* global stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert ALERT ALERTEXPIRY ALERTTIMER images Animal WINDOW_WIDTH distance Ammo*/
 
 var regionArray = ["Scrubs"];
 
@@ -19,7 +19,7 @@ function Player(x, y) {
   
   this.region = 0;
   this.regiontimer = 0;
-  this.regioncooldown = 10;
+  this.regioncooldown = 5;
   this.regionx1 = 0;
   this.regiony1 = 0;
   this.regionx2 = 0;
@@ -38,7 +38,7 @@ function Player(x, y) {
     this.regiontimer++;
     
     if(this.regiontimer > this.regioncooldown*frameRate()) {
-      generateMob(gameObjects, this);
+      generateMobAmmo(gameObjects, this);
       this.regiontimer = 0;
     }
     
@@ -85,7 +85,7 @@ function Player(x, y) {
     
     if(this.x >= -1000 && this.y >= -1000 && this.x <= 1000 && this.y <= 1000) {
       this.region = 0;
-      this.regioncooldown = 10;
+      this.regioncooldown = 5;
       this.regionx1 = -1000;
       this.regiony1 = -1000;
       this.regionx2 = 1000;
@@ -207,14 +207,29 @@ function shootBullet(player, gameObjects, camera) {
   player.wpnammo--;
 }
 
-function generateMob(gameObjects, player) {
+function generateMobAmmo(gameObjects, player) {
+  // mob gen
+  
   var animalArray = ["Wild Monkey"];
   
-  const randomX = Math.floor(Math.random() * (player.regionx2 - player.regionx1 + 1)) + player.regionx1;
-  const randomY = Math.floor(Math.random() * (player.regiony2 - player.regiony1 + 1)) + player.regiony1;
+  var randomX = Math.floor(Math.random() * (player.regionx2 - player.regionx1 + 1)) + player.regionx1;
+  var randomY = Math.floor(Math.random() * (player.regiony2 - player.regiony1 + 1)) + player.regiony1;
   
   if(distance(randomX, randomY, player.x, player.y) < WINDOW_WIDTH) return;
   
   var animal = new Animal(randomX, randomY, animalArray[player.region]);
   gameObjects.push(animal);
+  
+  // ammo gen
+  
+  randomX = 0;
+  randomY = 0;
+  
+  while(distance(randomX, randomY, player.x, player.y) < WINDOW_WIDTH) {
+    randomX = Math.floor(Math.random() * (player.regionx2 - player.regionx1 + 1)) + player.regionx1;
+    randomY = Math.floor(Math.random() * (player.regiony2 - player.regiony1 + 1)) + player.regiony1;
+  }
+  
+  var ammo = new Ammo(randomX, randomY);
+  gameObjects.push(ammo);
 }

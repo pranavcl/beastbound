@@ -39,9 +39,9 @@ function startGame() {
   crafting = new Crafting(500, 600);
   
   gameObjects.push(camera);
-  gameObjects.push(animal);
   gameObjects.push(ammo);
   gameObjects.push(crafting);
+  gameObjects.push(animal);
   gameObjects.push(player);
   gameObjects.push(alert);
   

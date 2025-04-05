@@ -20,6 +20,7 @@ function Animal(x, y, type) {
     this.wpncooldowntimer = 0;
     this.width = 48;
     this.height = 48;
+    this.vision = 400;
   }
  
   
@@ -36,9 +37,12 @@ function Animal(x, y, type) {
 
       const length = Math.sqrt(dx * dx + dy * dy);
 
-      if (length !== 0) {
+      if (length < this.vision) {
         this.hspd = (dx / length) * this.maxspd;
         this.vspd = (dy / length) * this.maxspd;
+      } else {
+        this.hspd = 0;
+        this.vspd = 0;
       }
     }
     
