@@ -1,4 +1,4 @@
-/* global fill rect noStroke isColliding score exp animalsKilled*/
+/* global fill rect noStroke isColliding score exp animalsKilled setAlert*/
 
 function Rock(x, y, hspd, vspd, power, damage) {
   this.x = x;
@@ -25,11 +25,12 @@ function Rock(x, y, hspd, vspd, power, damage) {
         
         if(obj.hp <= 0) {
           gameObjects.splice(i, 1);
-          score += 10; exp += 10;
+          score += obj.expAmt; exp += obj.expAmt;
+          setAlert("KILL! +" + obj.expAmt + "EXP");
           animalsKilled++;
         }
         else {
-          score += 5; exp += 5;
+          score++;
         }
       }
     }

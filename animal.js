@@ -21,6 +21,7 @@ function Animal(x, y, type) {
     this.width = 48;
     this.height = 48;
     this.vision = 1000;
+    this.expAmt = parseInt(5 + Math.random()*10);
   }
  
   

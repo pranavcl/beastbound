@@ -11,6 +11,7 @@ function distance(x1, y1, x2, y2) {
 
 var animalsKilled = 0;
 var score = 0;
+var exp = 0;
 var rocksThrown = 0;
 var weaponsUnlocked = 0;
 var enemiesUnlocked = 0;

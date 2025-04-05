@@ -1,10 +1,12 @@
-/* global stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert images loadFont textFont*/
+/* global noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp*/
 
 var player, animal, camera, ammo, crafting, alert;
 
 var gameObjects;
 
 var gameOver = new GameOver();
+
+var regionArray = ["Scrubs"];
 
 var keys = {
   left: false,
@@ -33,7 +35,7 @@ function startGame() {
   player = new Player(WINDOW_WIDTH/2 - 24, WINDOW_HEIGHT/2 - 24);
   camera = new Camera(0, 0);
   
-  animal = new Animal(0, 0, "Wild Monkey");
+  //animal = new Animal(0, 0, "Wild Monkey");
   ammo = new Ammo(100, 600);
   alert = new Alert();
   crafting = new Crafting(500, 600);
@@ -41,12 +43,15 @@ function startGame() {
   gameObjects.push(camera);
   gameObjects.push(ammo);
   gameObjects.push(crafting);
-  gameObjects.push(animal);
+  //gameObjects.push(animal);
   gameObjects.push(player);
   gameObjects.push(alert);
   
+  ALERTS = [];
+  
   animalsKilled = 0;
   score = 0;
+  exp = 0;
   rocksThrown = 0;
   weaponsUnlocked = 0;
   enemiesUnlocked = 0;
@@ -142,6 +147,12 @@ function draw() {
     for(var i = 0; i < gameObjects.length; i++) {
       gameObjects[i].draw(camera);
     }
+    
+    fill(0);
+    noStroke();
+    textSize(14);
+    text("X: " + player.x + " | Y: " + player.y + "\nRegion: " + player.region + " (" + regionArray[player.region] + ")" + "\n\nEXP: " + exp + "\nHP: " + player.hp + "\nArmor: " + player.armor + "\n\nWeapon: " + player.weapon + "\nWeapon Ammo: " + player.wpnammo + ((player.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + player.wpnpower + "\nWeapon Speed: " + player.wpnspeed + "\nWeapon Cooldown: " + player.wpncooldown + "\nWeapon Damage: " + player.wpndmg, 10, 20);
+    textSize(11);
   }
   else if(gameState == "game_over") {
     gameOver.draw();
