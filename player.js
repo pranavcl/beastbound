@@ -62,6 +62,7 @@ function Player(x, y) {
         if(isColliding(obj, this) && obj.wpncooldowntimer > (obj.wpncooldown * frameRate())) {
           this.hp -= obj.wpndmg;
           obj.wpncooldowntimer = 0;
+          score += 3;
         }
       }
     }

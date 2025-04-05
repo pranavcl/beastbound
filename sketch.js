@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver*/
+/* global stroke fill strokeWeight rect createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor*/
 
 var WINDOW_WIDTH = 960;
 var WINDOW_HEIGHT = 720;
@@ -30,6 +30,13 @@ function startGame() {
   gameObjects.push(animal);
   gameObjects.push(ammo);
   gameObjects.push(player);
+  
+  animalsKilled = 0;
+  score = 0;
+  rocksThrown = 0;
+  weaponsUnlocked = 0;
+  enemiesUnlocked = 0;
+  maxArmor = 0;
   
   textSize(12);
   

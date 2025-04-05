@@ -26,6 +26,7 @@ function Rock(x, y, hspd, vspd, power, damage) {
         if(obj.hp <= 0) {
           gameObjects.splice(i, 1);
           score += 10;
+          animalsKilled++;
         }
         else {
           score += 5;
