@@ -1,4 +1,6 @@
-/* global stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert ALERT ALERTEXPIRY ALERTTIMER images*/
+/* global stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert ALERT ALERTEXPIRY ALERTTIMER images Animal WINDOW_WIDTH distance*/
+
+var regionArray = ["Scrubs"];
 
 function Player(x, y) {
   this.x = x;
@@ -35,8 +37,10 @@ function Player(x, y) {
   this.update = function(gameObjects) {
     this.regiontimer++;
     
-    if(this.regiontimer > this.regioncooldown*frameRate())
-      generateMob(gameObjects);
+    if(this.regiontimer > this.regioncooldown*frameRate()) {
+      generateMob(gameObjects, this);
+      this.regiontimer = 0;
+    }
     
     this.isMoving = (this.hspd !== 0 || this.vspd !== 0);
     
@@ -168,7 +172,7 @@ function Player(x, y) {
     
     fill(0);
     noStroke();
-    text("X: " + this.x + " | Y: " + this.y + "\nRegion: " + this.region + "\n\nHP: " + this.hp + "\nArmor: " + this.armor + "\n\nWeapon: " + this.weapon + "\nWeapon Ammo: " + this.wpnammo + ((this.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + this.wpnpower + "\nWeapon Speed: " + this.wpnspeed + "\nWeapon Cooldown: " + this.wpncooldown + "\nWeapon Damage: " + this.wpndmg, 10, 20);
+    text("X: " + this.x + " | Y: " + this.y + "\nRegion: " + this.region + " (" + regionArray[this.region] + ")" + "\n\nHP: " + this.hp + "\nArmor: " + this.armor + "\n\nWeapon: " + this.weapon + "\nWeapon Ammo: " + this.wpnammo + ((this.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + this.wpnpower + "\nWeapon Speed: " + this.wpnspeed + "\nWeapon Cooldown: " + this.wpncooldown + "\nWeapon Damage: " + this.wpndmg, 10, 20);
   }
 }
 
@@ -203,6 +207,14 @@ function shootBullet(player, gameObjects, camera) {
   player.wpnammo--;
 }
 
-function generateMob(gameObjects) {
+function generateMob(gameObjects, player) {
+  var animalArray = ["Wild Monkey"];
   
+  const randomX = Math.floor(Math.random() * (player.regionx2 - player.regionx1 + 1)) + player.regionx1;
+  const randomY = Math.floor(Math.random() * (player.regiony2 - player.regiony1 + 1)) + player.regiony1;
+  
+  if(distance(randomX, randomY, player.x, player.y) < WINDOW_WIDTH) return;
+  
+  var animal = new Animal(randomX, randomY, animalArray[player.region]);
+  gameObjects.push(animal);
 }
