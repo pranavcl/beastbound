@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background noStroke text mouseX mouseY Rock frameRate isColliding */
+/* global stroke fill strokeWeight rect createCanvas background noStroke text mouseX mouseY Rock frameRate isColliding frameRate */
 
 function Player(x, y) {
   this.x = x;
@@ -44,11 +44,20 @@ function Player(x, y) {
     
     for(var i = 0; i < gameObjects.length; i++) {
       var obj = gameObjects[i];
-      if(obj.id !== "Ammo") continue;
+      if(obj.useless == true) gameObjects.splice(i, 1);
       
-      if(isColliding(obj, this)) {
-        this.wpnammo += 10;
-        gameObjects.splice(i, 1);
+      if(obj.id === "Ammo") {
+        if(isColliding(obj, this)) {
+          this.wpnammo += 10;
+          gameObjects.splice(i, 1);
+        }
+      }
+      
+      if(obj.id === "Animal") {
+        if(isColliding(obj, this) && obj.wpncooldowntimer > (obj.wpncooldown * frameRate())) {
+          this.hp -= obj.wpndmg;
+          obj.wpncooldowntimer = 0;
+        }
       }
     }
     
@@ -83,7 +92,7 @@ function shootBullet(player, gameObjects, camera) {
     const hspeed = (dx / length) * maxSpd;
     const vspeed = (dy / length) * maxSpd;
 
-    var rock = new Rock(player.x + player.width/2, player.y + player.height/2, hspeed, vspeed, player.wpnpower);
+    var rock = new Rock(player.x + player.width/2, player.y + player.height/2, hspeed, vspeed, player.wpnpower, player.wpndmg);
     gameObjects.push(rock);
   }
   

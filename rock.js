@@ -1,6 +1,6 @@
 /* global fill rect noStroke isColliding */
 
-function Rock(x, y, hspd, vspd, power) {
+function Rock(x, y, hspd, vspd, power, damage) {
   this.x = x;
   this.y = y;
   this.width = 8;
@@ -8,7 +8,9 @@ function Rock(x, y, hspd, vspd, power) {
   this.hspd = hspd;
   this.vspd = vspd;
   this.power = power;
+  this.damage = damage;
   this.moving = true;
+  this.useless = false;
   
   this.update = function(gameObjects) {
     if(!this.moving) return;
@@ -18,7 +20,11 @@ function Rock(x, y, hspd, vspd, power) {
       if(obj.id !== "Animal") continue;
       
       if(isColliding(obj, this)) {
-        gameObjects.splice(i, 1);
+        obj.hp -= this.damage;
+        this.useless = true;
+        
+        if(obj.hp <= 0)
+          gameObjects.splice(i, 1);
       }
     }
     
