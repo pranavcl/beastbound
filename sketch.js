@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background Player Animal Camera Rock */
+/* global stroke fill strokeWeight rect createCanvas background Player Animal Camera Rock mouseX mouseY */
 
 var WINDOW_WIDTH = 960;
 var WINDOW_HEIGHT = 720;
@@ -71,16 +71,32 @@ function keyReleased(event) {
 }
 
 function mouseClicked(event) {
-  const desiredSpeed = 8;
+  /*var maxSpd = 8;
+  
+  var angle = Math.atan2(mouseY - player.y, mouseX - player.x) / Math.PI * 180;
+  
+  console.log(angle);
+  
+  var hspeed = Math.cos(angle/180*Math.PI)*maxSpd;
+  var vspeed = Math.sin(angle/180*Math.PI)*maxSpd;
 
+  var rock = new Rock(player.x, player.y, hspeed, vspeed);
+  gameObjects.push(rock);*/
+  
+  const desiredSpeed = 8; // Set the speed of the rock
+
+  // Calculate direction vector
   const dx = mouseX - player.x;
   const dy = mouseY - player.y;
 
+  // Calculate magnitude (length) of the vector
   const length = Math.sqrt(dx * dx + dy * dy);
 
+  // Normalize the direction vector and scale it by desired speed
   const hspeed = (dx / length) * desiredSpeed;
   const vspeed = (dy / length) * desiredSpeed;
 
+  // Create a new rock with the calculated speeds
   var rock = new Rock(player.x, player.y, hspeed, vspeed);
   gameObjects.push(rock);
 }
