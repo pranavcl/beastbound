@@ -1,4 +1,10 @@
-/* global stroke fill strokeWeight rect createCanvas background noStroke text textAlign CENTER LEFT*/
+/* global stroke fill strokeWeight loadImage image rect createCanvas background noStroke text textAlign CENTER LEFT*/
+
+var monkey_anim;
+
+function preload(){
+  monkey_anim = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/goofy_monkey.gif?1743849538046");
+}
 
 function Animal(x, y, type) {
   this.id = "Animal";
@@ -50,7 +56,7 @@ function Animal(x, y, type) {
     stroke(0);
     fill(255, 0, 0);
     strokeWeight(1);
-    rect(this.x - camera.x, this.y - camera.y, this.width, this.height);
+    image(monkey_anim, this.x - camera.x, this.y - camera.y,48,48);
     
     // Draw HP bar
     
