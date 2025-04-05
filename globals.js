@@ -23,6 +23,8 @@ var ALERT = "WASD to move, LMB to shoot";
 var ALERTTIMER = 0;
 var ALERTEXPIRY = 3;
 
+var images = {};
+
 function setAlert(msg, time) {
   if(ALERT === "") {
     ALERT = msg;

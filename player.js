@@ -1,19 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert ALERT ALERTEXPIRY ALERTTIMER*/
-
-var kenny_sf,kenny_sb,kenny_sr,kenny_sl;
-let kenny_wf, kenny_wl, kenny_wr, kenny_wb;
-
-function preload(){
-  kenny_sf = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_stand_forward.png?1743844513814");
-  kenny_sb = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_stand_backward.png?1743844502575");
-  kenny_sr = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_stand_right.png?1743844523089");
-  kenny_sl = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_stand_left.png?1743844518440");
-  
-  kenny_wf = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_walking_forward.gif?1743847448200");
-  kenny_wl = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_walking_left.gif?1743847458033");
-  kenny_wr = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_walking_right.gif?1743847463340");
-  kenny_wb = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_walking_backward.gif?1743847437329");
-}
+/* global stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert ALERT ALERTEXPIRY ALERTTIMER images*/
 
 function Player(x, y) {
   this.x = x;
@@ -131,31 +116,31 @@ function Player(x, y) {
     // Use walking GIFs
     switch(this.facing) {
       case "left":
-        image(kenny_wl, this.x - camera.x, this.y - camera.y,48,48);
+        image(images.kenny_wl, this.x - camera.x, this.y - camera.y,48,48);
         break;
       case "right":
-        image(kenny_wr, this.x - camera.x, this.y - camera.y,48,48);
+        image(images.kenny_wr, this.x - camera.x, this.y - camera.y,48,48);
         break;
       case "backward":
-        image(kenny_wb, this.x - camera.x, this.y - camera.y,48,48);
+        image(images.kenny_wb, this.x - camera.x, this.y - camera.y,48,48);
         break;
       default: // "forward" is the default
-        image(kenny_wf, this.x - camera.x, this.y - camera.y,48,48);
+        image(images.kenny_wf, this.x - camera.x, this.y - camera.y,48,48);
     }
   } else {
     // Use standing sprites when not moving
     switch(this.facing) {
       case "left":
-        image(kenny_sl, this.x - camera.x, this.y - camera.y,48,48);
+        image(images.kenny_sl, this.x - camera.x, this.y - camera.y,48,48);
         break;
       case "right":
-        image(kenny_sr, this.x - camera.x, this.y - camera.y,48,48);
+        image(images.kenny_sr, this.x - camera.x, this.y - camera.y,48,48);
         break;
       case "backward":
-        image(kenny_sb, this.x - camera.x, this.y - camera.y,48,48);
+        image(images.kenny_sb, this.x - camera.x, this.y - camera.y,48,48);
         break;
       default: // "forward" is the default
-        image(kenny_sf, this.x - camera.x, this.y - camera.y,48,48);
+        image(images.kenny_sf, this.x - camera.x, this.y - camera.y,48,48);
     }
   }
     

@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight loadImage image rect createCanvas background noStroke text textAlign CENTER LEFT*/
+/* global stroke fill strokeWeight loadImage rect createCanvas background noStroke text textAlign CENTER LEFT*/
 
 var monkey_anim;
 
@@ -56,7 +56,7 @@ function Animal(x, y, type) {
     stroke(0);
     fill(255, 0, 0);
     strokeWeight(1);
-    image(monkey_anim, this.x - camera.x, this.y - camera.y,48,48);
+    rect(this.x - camera.x, this.y - camera.y, this.width, this.height);
     
     // Draw HP bar
     
