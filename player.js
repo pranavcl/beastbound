@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background noStroke text */
+/* global stroke fill strokeWeight rect createCanvas background noStroke text mouseX mouseY Rock frameRate */
 
 function Player(x, y) {
   this.x = x;
@@ -9,7 +9,8 @@ function Player(x, y) {
   this.vspd = 0;
   this.hp = 100;
   this.armor = 0;
-  this.wpncooldowntimer = 0;
+  this.wpncooldowntimer = frameRate();
+  this.wpnammo = 10;
   this.keys = {
     left: false,
     right: false,
@@ -20,11 +21,13 @@ function Player(x, y) {
   this.weapon = "Hands";
 
   this.update = function() {
+    this.wpncooldowntimer++;
+    
     if(this.weapon === "Hands") {
       this.wpnpower = 0;
       this.wpnspeed = 6;
       this.maxspd = 4;
-      this.wpncooldown = 3;
+      this.wpncooldown = 1;
       this.wpndmg = 20;
     }
     
@@ -50,6 +53,29 @@ function Player(x, y) {
     
     fill(0);
     noStroke();
-    text("X: " + this.x + " | Y: " + this.y + "\n\nHP: " + this.hp + "\nArmor: " + this.armor + "\n\nWeapon: " + this.weapon + "\nWeapon Power: " + this.wpnpower + "\nWeapon Speed: " + this.wpnspeed + "\nWeapon Cooldown: " + this.wpncooldown + "\nWeapon Damage: " + this.wpndmg, 10, 20);
+    text("X: " + this.x + " | Y: " + this.y + "\n\nHP: " + this.hp + "\nArmor: " + this.armor + "\n\nWeapon: " + this.weapon + "\nWeapon Ammo: " + this.wpnammo + ((this.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + this.wpnpower + "\nWeapon Speed: " + this.wpnspeed + "\nWeapon Cooldown: " + this.wpncooldown + "\nWeapon Damage: " + this.wpndmg, 10, 20);
   }
+}
+
+function shootBullet(player, gameObjects, camera) {
+  if(player.wpncooldowntimer < frameRate() * player.wpncooldown || player.wpnammo <= 0)
+    return;
+  
+  const maxSpd = player.wpnspeed;
+
+  const dx = mouseX - (player.x - camera.x);
+  const dy = mouseY - (player.y - camera.y);
+
+  const length = Math.sqrt(dx * dx + dy * dy);
+
+  if (length !== 0) {
+    const hspeed = (dx / length) * maxSpd;
+    const vspeed = (dy / length) * maxSpd;
+
+    var rock = new Rock(player.x + player.width/2, player.y + player.height/2, hspeed, vspeed, player.wpnpower);
+    gameObjects.push(rock);
+  }
+  
+  player.wpncooldowntimer = 0;
+  player.wpnammo--;
 }

@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background Player Animal Camera Rock mouseX mouseY */
+/* global stroke fill strokeWeight rect createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet */
 
 var WINDOW_WIDTH = 960;
 var WINDOW_HEIGHT = 720;
@@ -70,21 +70,9 @@ function keyReleased(event) {
   }
 }
 
+
 function mouseClicked(event) {
-  const maxSpd = player.wpnspeed;
-
-  const dx = mouseX - (player.x - camera.x);
-  const dy = mouseY - (player.y - camera.y);
-
-  const length = Math.sqrt(dx * dx + dy * dy);
-
-  if (length !== 0) {
-    const hspeed = (dx / length) * maxSpd;
-    const vspeed = (dy / length) * maxSpd;
-
-    var rock = new Rock(player.x + player.width/2, player.y + player.height/2, hspeed, vspeed, player.wpnpower);
-    gameObjects.push(rock);
-  }
+  shootBullet(player, gameObjects, camera);
 }
 
 function draw() {
