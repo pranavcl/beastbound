@@ -1,6 +1,6 @@
-/* global stroke fill strokeWeight rect createCanvas background loadImage noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert ALERT ALERTEXPIRY ALERTTIMER*/
+/* global stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert ALERT ALERTEXPIRY ALERTTIMER*/
 
-let kenny_stand_forward = loadImage("Kenny_stand_forward.png");
+let kenny_sf = loadImage("Kenny_stand_forward.png");
 
 function Player(x, y) {
   this.x = x;
@@ -89,7 +89,7 @@ function Player(x, y) {
     stroke(0);
     fill(255);
     strokeWeight(1);
-    kenny_stand_forward(this.x - camera.x, this.y - camera.y, this.width/2, this.height/2);
+    image(kenny_sf, this.x - camera.x, this.y - camera.y);
     
     fill(0);
     noStroke();
