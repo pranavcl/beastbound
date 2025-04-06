@@ -1,4 +1,4 @@
-/* global stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo Resource exp*/
+/* global MAP_SIZE BLOCK_SIZE stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo Resource exp*/
 
 var regionArray = ["Scrubs"];
 
@@ -45,10 +45,10 @@ function Player(x, y) {
     
     // World Boundary check
     
-    if(this.x < -16000) this.x = -16000;
-    if(this.x > 16000) this.x = 16000;
-    if(this.y < -16000) this.y = -16000;
-    if(this.y > 16000) this.y = 16000;
+    if(this.x < -((MAP_SIZE*BLOCK_SIZE)/2)) this.x = -((MAP_SIZE*BLOCK_SIZE)/2);
+    if(this.x > ((MAP_SIZE*BLOCK_SIZE)/2)) this.x = ((MAP_SIZE*BLOCK_SIZE)/2);
+    if(this.y < -((MAP_SIZE*BLOCK_SIZE)/2)) this.y = -((MAP_SIZE*BLOCK_SIZE)/2);
+    if(this.y > ((MAP_SIZE*BLOCK_SIZE)/2)) this.y = ((MAP_SIZE*BLOCK_SIZE)/2);
     
     this.isMoving = (this.hspd !== 0 || this.vspd !== 0);
     

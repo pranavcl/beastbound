@@ -12,7 +12,7 @@ function GameOver() {
     fill(255);
     
     textAlign(CENTER, CENTER);
-    text("Game Over!\n\nAnimals Killed: " + animalsKilled + "\nRocks thrown: " + rocksThrown + "\nWeapons Unlocked: " + weaponsUnlocked + "/10" + "\nAnimals Unlocked: " + enemiesUnlocked + "/10" + "\nMax. armor: " + maxArmor + "\nTime passed: " + timePassedMins + "m " + timePassedSecs + "s" + "\nFinal Score: " + score + "\n\nPress ENTER to return to main menu", WINDOW_WIDTH/2, WINDOW_HEIGHT/2);
+    text("Game Over!\n\nAnimals Killed: " + animalsKilled + "\nRocks thrown: " + rocksThrown + "\nWeapons Unlocked: " + weaponsUnlocked + "/5" + "\nAnimals Unlocked: " + enemiesUnlocked + "/5" + "\nMax. armor: " + maxArmor + "\nTime passed: " + timePassedMins + "m " + timePassedSecs + "s" + "\nFinal Score: " + score + "\n\nPress ENTER to return to main menu", WINDOW_WIDTH/2, WINDOW_HEIGHT/2);
     textAlign(LEFT, BASELINE);
   }
 }
