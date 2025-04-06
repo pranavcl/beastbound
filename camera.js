@@ -1,4 +1,4 @@
-/* global text fill noStroke */
+/* global text fill noStroke MAP_SIZE BLOCK_SIZE*/
 
 function Camera(x, y) {
   this.x = x;
@@ -12,7 +12,7 @@ function Camera(x, y) {
     down: false
   };
   
-  this.update = function() {
+  this.update = function(gameObjects, player) {
     if(this.keys.left) this.hspd = -4;
     if(this.keys.right) this.hspd = 4;
     
@@ -22,6 +22,9 @@ function Camera(x, y) {
     if(this.keys.down) this.vspd = 4;
     
     if((!this.keys.up && !this.keys.down) || (this.keys.up && this.keys.down)) this.vspd = 0;
+    
+    if(player.x <= -((MAP_SIZE*BLOCK_SIZE)/2) || player.x > ((MAP_SIZE*BLOCK_SIZE)/2)) this.hspd = 0;
+    if(player.y <= -((MAP_SIZE*BLOCK_SIZE)/2) || player.y > ((MAP_SIZE*BLOCK_SIZE)/2)) this.vspd = 0;
     
     this.x += this.hspd;
     this.y += this.vspd;

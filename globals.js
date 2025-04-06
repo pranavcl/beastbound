@@ -24,6 +24,9 @@ var WINDOW_WIDTH = 960;
 var WINDOW_HEIGHT = 720;
 var WINDOW_COLOR = "#90A959";
 
+var MAP_SIZE = 1000;
+var BLOCK_SIZE = 32;
+
 var ALERTS = [{msg: "WASD to move, LMB to shoot", timer: 0, expiry: 3, priority: 1, id: "tips"}];
 
 var images = {};

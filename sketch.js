@@ -168,7 +168,7 @@ function draw() {
     textAlign(RIGHT, BASELINE);
     text(inventory, 950, 20);
     textAlign(LEFT, BASELINE);
-    textSize(11);
+    textSize(12);
     
     alert.draw();
   }

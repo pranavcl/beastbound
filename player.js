@@ -43,6 +43,13 @@ function Player(x, y) {
       this.regiontimer = 0;
     }
     
+    // World Boundary check
+    
+    if(this.x < -16000) this.x = -16000;
+    if(this.x > 16000) this.x = 16000;
+    if(this.y < -16000) this.y = -16000;
+    if(this.y > 16000) this.y = 16000;
+    
     this.isMoving = (this.hspd !== 0 || this.vspd !== 0);
     
     if(this.keys.left && !this.keys.right) {

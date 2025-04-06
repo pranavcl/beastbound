@@ -24,7 +24,7 @@ function Resource(x, y, type) {
       fill(255);
       noStroke();
       textAlign(CENTER, CENTER);
-      textSize(11);
+      textSize(12);
       text(resourceArray[this.type], this.x + this.width/2 - camera.x, this.y + this.height/2 - camera.y);
       textAlign(LEFT, BASELINE);
     }
@@ -37,7 +37,7 @@ function Resource(x, y, type) {
       fill(255);
       noStroke();
       textAlign(CENTER, CENTER);
-      textSize(11);
+      textSize(12);
       text(resourceArray[this.type], this.x + this.width/2 - camera.x, this.y + this.height/2 - camera.y);
       textAlign(LEFT, BASELINE);
     }
