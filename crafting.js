@@ -1,5 +1,7 @@
 /*global rect fill text noStroke stroke strokeWeight textAlign CENTER LEFT BASELINE isColliding setAlert removeAlert*/
 
+var recipes = ["Basic Slingshot", "Improved Slingshot", "Pump Action Slingshot", "Rock Thrower", "Rock Minigun"];
+
 function Crafting(x, y) {
   this.x = x;
   this.y = y;

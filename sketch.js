@@ -1,6 +1,6 @@
 /* global noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE*/
 
-var player, animal, camera, ammo, crafting, alert, resource;
+var player, camera, ammo, crafting, alert, resource;
 
 var gameObjects;
 
@@ -151,6 +151,8 @@ function draw() {
     for(var i = 0; i < gameObjects.length; i++) {
       gameObjects[i].draw(camera);
     }
+    
+    // =================== DRAW HUD ===================
     
     fill(0);
     noStroke();
