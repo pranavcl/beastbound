@@ -246,10 +246,6 @@ function generateMobAmmoResource(gameObjects, player) {
     randomY = Math.floor(Math.random() * (player.regiony2 - player.regiony1 + 1)) + player.regiony1;
   } while (distance(randomX, randomY, player.x, player.y) < WINDOW_WIDTH);
 
-  // Debugging output
-  console.log(distance(randomX, randomY, player.x, player.y));
-  console.log(randomX + ", " + randomY);
-
   // Create ammo and add it to gameObjects
   var ammo = new Ammo(randomX, randomY);
   gameObjects.push(ammo);
@@ -264,7 +260,7 @@ function generateMobAmmoResource(gameObjects, player) {
   if(player.region === 0)
     resource = new Resource(randomX, randomY, Math.round(Math.random()));
   else
-    resource = new Resource(randomX, randomY, player.region);
+    resource = new Resource(randomX, randomY, player.region+1);
   
   gameObjects.push(resource);
 }
