@@ -1,4 +1,4 @@
-/* global LAYER1 CENTER image color lerpColor map distance WINDOW_WIDTH BLOCK_SIZE noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE BASIC_MAP Tile*/
+/* global LAYERS CENTER image color lerpColor map distance WINDOW_WIDTH BLOCK_SIZE noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE BASIC_MAP Tile*/
 
 var player, camera, ammo, crafting, alert, resource;
 
@@ -71,18 +71,19 @@ function generateMap() {
     }
   }
   
-  // Layer 1
+  // Layers 1-6
   
-  var lines = LAYER1.split("\n");
-  for(var i = 0; i < lines.length; i++) {
-    var subArr = lines[i].split(",");
-    for(var j = 0; j < subArr.length; j++) {
-      if(parseInt(subArr[j]) == -1) continue;
-      
-      tiles.push(new Tile(j*32, i*32, parseInt(subArr[j]), 1));
+  for(var i = 0; i < 6; i++) {
+    var lines = LAYERS[i].split("\n");
+    for(var i = 0; i < lines.length; i++) {
+      var subArr = lines[i].split(",");
+      for(var j = 0; j < subArr.length; j++) {
+        if(parseInt(subArr[j]) == -1) continue;
+
+        tiles.push(new Tile(j*32, i*32, parseInt(subArr[j]), i+1));
+      }
     }
   }
-  
   
 }
 

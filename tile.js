@@ -1,7 +1,7 @@
 /*global images image BLOCK_SIZE*/
 
 var tilesetArray = [images.basic_tileset, images.layer1_tileset];
-var tilesetNumsArray = [8, 32, 32, 32, 32, ]
+var tilesetNumsArray = [8, 32, 32, 32, 32, 32]
 
 function Tile(x, y, type, tileset) {
   this.x = x;
