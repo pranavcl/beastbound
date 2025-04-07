@@ -51,6 +51,8 @@ function preload(){
   images.bunch2 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/bunch%20of%20rock2.png?v=1744054810094");
   images.bunch3 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/bunch%20of%20rock3.png?v=1744054817088");
   
+  images.map = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/map.png?v=1744058497452");
+  
   images.bunch = [images.bunch1, images.bunch2, images.bunch3];
 }
 
@@ -100,7 +102,7 @@ function startGame() {
   crafting = new Crafting(player.x + 5*BLOCK_SIZE, player.y + 5*BLOCK_SIZE);
   //resource = new Resource(200, 200, 0);
   
-  generateMap();
+  // generateMap();
   
   gameObjects.push(ammo);
   //gameObjects.push(resource);
@@ -240,11 +242,13 @@ function draw() {
       if(tiles[i].x - camera.x >= -BLOCK_SIZE && tiles[i].x - camera.x <= WINDOW_WIDTH + BLOCK_SIZE && tiles[i].y - camera.y >= -BLOCK_SIZE && tiles[i].y - camera.y <= WINDOW_HEIGHT + BLOCK_SIZE)
         tiles[i].draw(camera);
     }
-    
+        
     for(var i = 0; i < gameObjects.length; i++) {
       if(gameObjects[i].x - camera.x > -100 && gameObjects[i].x - camera.x < WINDOW_WIDTH + 100 && gameObjects[i].y - camera.y > -100 && gameObjects[i].y - camera.y < WINDOW_HEIGHT + 100)
         gameObjects[i].draw(camera);
     }
+    
+    image(images.map, 0, 0);
     
     // =================== DRAW HUD ===================
     
