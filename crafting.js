@@ -41,7 +41,7 @@ function Crafting(x, y) {
   */
   
   this.craft = function(player) {
-    if(player.weapon === "Rock Minigun") return;
+    if(player.weapon === "Rock Minigun" || !isColliding(player, this)) return;
     
     if(player.weapon === "Hands") {
       if(player.inventory[0] >= 3 && player.inventory[1] >= 2 && exp >= 200) {
