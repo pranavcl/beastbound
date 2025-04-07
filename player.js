@@ -21,6 +21,8 @@ function Player(x, y) {
   this.vspd = 0;
   this.hp = 100;
   this.armor = 0;
+  this.stamina = 100;
+  this.sprintModifier = 1;
   this.wpncooldowntimer = frameRate();
   this.wpnammo = 0;
   this.inventory = [0, 0, 0, 0, 0, 0];
@@ -117,7 +119,7 @@ function Player(x, y) {
     if(this.weapon === "Pump-Action Slingshot") {
       this.wpnpower = 4;
       this.wpnspeed = 12;
-      this.maxspd = 20;
+      this.maxspd = 4;
       this.wpncooldown = 0.5;
       this.wpndmg = 33;
     }
@@ -148,15 +150,30 @@ function Player(x, y) {
       }
     }
     
-    if(this.keys.left) this.hspd = -this.maxspd;
-    if(this.keys.right) this.hspd = this.maxspd;
+    if(this.keys.shift) {
+      if(this.stamina > 0) {
+        this.sprintModifier = 1.5;
+        this.stamina -= 0.5;
+        removeAlert("staminaAlert");
+      } else {
+        this.stamina = 0;
+        this.sprintModifier = 1;
+        setAlert("You're out of stamina!", 1, 1, "staminaAlert");
+      }
+    }
+    
+    if(this.keys.left) this.hspd = -(this.maxspd*this.sprintModifier);
+    if(this.keys.right) this.hspd = (this.maxspd*this.sprintModifier);
     
     if((!this.keys.left && !this.keys.right) || (this.keys.left && this.keys.right)) this.hspd = 0;
     
-    if(this.keys.up) this.vspd = -this.maxspd;
-    if(this.keys.down) this.vspd = this.maxspd;
+    if(this.keys.up) this.vspd = -(this.maxspd*this.sprintModifier);
+    if(this.keys.down) this.vspd = (this.maxspd*this.sprintModifier);
     
     if((!this.keys.up && !this.keys.down) || (this.keys.up && this.keys.down)) this.vspd = 0;
+    
+    if(this.hspd == 0 && this.vspd == 0 && this.stamina < 100) this.stamina++;
+    if(this.stamina > 100) this.stamina = 100;
     
     for(var i = 0; i < gameObjects.length; i++) {
       var obj = gameObjects[i];

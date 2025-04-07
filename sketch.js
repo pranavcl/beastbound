@@ -69,7 +69,7 @@ function startGame() {
   gameObjects.push(player);
   gameObjects.push(camera);
   
-  ALERTS = [{msg: "WASD to move, LMB to shoot", timer: 0, expiry: 3, priority: 1, id: "tips"}];
+  ALERTS = [{msg: "WASD to move, LMB to shoot, SHIFT to sprint", timer: 0, expiry: 3, priority: 1, id: "tips"}];
   
   animalsKilled = 0;
   score = 0;
@@ -145,6 +145,9 @@ function keyPressed(event) {
     case 13: //enter
       keys.enter = true;
       break;
+    case 16: // shift
+      keys.shift = true;
+      break;
   }
 }
 
@@ -169,6 +172,9 @@ function keyReleased(event) {
       break;
     case 69: //e
       crafting.craft(player);
+      break;
+    case 16: // shift
+      keys.shift = false;
       break;
   }
 }
@@ -199,7 +205,7 @@ function draw() {
     fill(0);
     noStroke();
     textSize(14);
-    text("X: " + player.x + " | Y: " + player.y + "\nRegion: " + player.region + " (" + regionArray[player.region] + ")" + "\n\nEXP: " + exp + "\nHP: " + player.hp + "\nArmor: " + player.armor + "\n\nWeapon: " + player.weapon + "\nWeapon Ammo: " + player.wpnammo + ((player.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + player.wpnpower + "\nWeapon Speed: " + player.wpnspeed + "\nWeapon Cooldown: " + player.wpncooldown + "\nWeapon Damage: " + player.wpndmg, 10, 20);
+    text("X: " + player.x + " | Y: " + player.y + "\nRegion: " + player.region + " (" + regionArray[player.region] + ")" + "\n\nEXP: " + exp + "\nHP: " + player.hp + "\nArmor: " + player.armor + "\nStamina: " + parseInt(player.stamina) + "\n\nWeapon: " + player.weapon + "\nWeapon Ammo: " + player.wpnammo + ((player.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + player.wpnpower + "\nWeapon Speed: " + player.wpnspeed + "\nWeapon Cooldown: " + player.wpncooldown + "\nWeapon Damage: " + player.wpndmg, 10, 20);
     
     var inventory = "Inventory\n\n";
     
