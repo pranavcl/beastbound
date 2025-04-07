@@ -1,8 +1,8 @@
 /* global resourceArray mouseIsPressed isInside MAP_SIZE BLOCK_SIZE stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo Resource exp*/
 
 var regionBounds = [
-  [[221, 218, 431, 413]], 
-  [[140, 144, 507, 217], [140, 217, 220, 487], [221, 414, 507, 487], [432, 413, 507, 218]], 
+  [[232, 239, 409, 400]], 
+  [[140, 144, 508, 238], [140, 238, 231, 487], [232, 401, 508, 487], [410, 400, 508, 238]], 
   [[315, 0, 629, 144], [629, 144, 508, 322]], [[314, 0, 0, 144], [0, 144, 139, 487]],
   [[0, 488, 630, 630], [509, 324, 630, 487]]
 ];
