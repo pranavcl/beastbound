@@ -51,7 +51,7 @@ function preload(){
   images.bunch2 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/bunch%20of%20rock2.png?v=1744054810094");
   images.bunch3 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/bunch%20of%20rock3.png?v=1744054817088");
   
-  images.map = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/map.png?v=1744058497452");
+  images.game_map = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/map.png?v=1744058497452");
   
   images.bunch = [images.bunch1, images.bunch2, images.bunch3];
 }
@@ -248,7 +248,7 @@ function draw() {
         gameObjects[i].draw(camera);
     }
     
-    image(images.map, 0, 0);
+    image(images.game_map, 0, 0, 10080, 10080);
     
     // =================== DRAW HUD ===================
     
