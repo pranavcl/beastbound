@@ -3,6 +3,7 @@
 var player, camera, ammo, crafting, alert, resource;
 
 var gameObjects;
+var tiles;
 
 var gameOver = new GameOver();
 
@@ -37,13 +38,14 @@ function generateMap() {
     var subArr = lines[i].split(",");
     
     for(var j = 0; j < subArr.length; j++) {
-      gameObjects.push(new Tile(j*32, i*32, subArr[j]));
+      tiles.push(new Tile(j*32, i*32, parseInt(subArr[j])));
     }
   }
 }
 
 function startGame() {
   gameObjects = [];
+  tiles = [];
   
   player = new Player(WINDOW_WIDTH/2 - 24, WINDOW_HEIGHT/2 - 24);
   camera = new Camera(0, 0);
@@ -81,7 +83,7 @@ function startGame() {
 
 function setup() {
   var cnv = createCanvas(WINDOW_WIDTH, WINDOW_HEIGHT);
-  var ctx = cnv.drawingContext; // Get the 2D context
+  var ctx = cnv.drawingContext;
   ctx.willReadFrequently = true;
   frameRate(60);
   startGame();
@@ -162,9 +164,13 @@ function draw() {
   if(gameState == "game") {
     background(WINDOW_COLOR);
 
+    for(var i = 0; i < tiles.length; i++) {
+      if(tiles[i].x - camera.x >= 0 && tiles[i].x - camera.x <= WINDOW_WIDTH && tiles[i].y - camera.y >= 0 && tiles[i].y - camera.y <= WINDOW_HEIGHT)
+        tiles[i].draw(camera);
+    }
+    
     for(var i = 0; i < gameObjects.length; i++) {
-      if(gameObjects[i].x - camera.x >= 0 && gameObjects[i].x - camera.x <= WINDOW_WIDTH && gameObjects[i].y - camera.y >= 0 && gameObjects[i].y - camera.y <= WINDOW_HEIGHT)
-        gameObjects[i].draw(camera);
+      gameObjects[i].draw(camera);
     }
     
     // =================== DRAW HUD ===================
