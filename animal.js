@@ -16,7 +16,7 @@ function Animal(x, y, type) {
   if(this.type == "Wild Monkey") {
     this.maxspd = 4;
     this.wpndmg = 20;
-    this.wpncooldown = 0.5;
+    this.wpncooldown = 1;
     this.wpncooldowntimer = 0;
     this.width = 48;
     this.height = 48;

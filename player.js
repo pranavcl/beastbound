@@ -7,7 +7,7 @@ var regionBounds = [
   [[0, 488, 630, 630], [509, 324, 487, 630]]
 ];
 
-var cooldowns = [5, 5, 5, 5];
+var cooldowns = [5, 5, 5, 5, 5];
 
 function Player(x, y) {
   this.x = x;
