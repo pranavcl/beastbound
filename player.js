@@ -1,4 +1,4 @@
-/* global isInside MAP_SIZE BLOCK_SIZE stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo Resource exp*/
+/* global mouseIsPressed isInside MAP_SIZE BLOCK_SIZE stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo Resource exp*/
 
 var regionBounds = [
   [[221, 218, 431, 413]], 
@@ -40,7 +40,7 @@ function Player(x, y) {
     down: false
   };
   
-  this.weapon = "Hands";
+  this.weapon = "Rock Minigun";
 
   this.update = function(gameObjects) {
     this.regiontimer++;
@@ -106,6 +106,37 @@ function Player(x, y) {
       this.wpndmg = 25;
     }
     
+    if(this.weapon === "Improved Slingshot") {
+      this.wpnpower = 4;
+      this.wpnspeed = 12;
+      this.maxspd = 6;
+      this.wpncooldown = 0.5;
+      this.wpndmg = 33;
+    }
+    
+    if(this.weapon === "Pump Action Slingshot") {
+      this.wpnpower = 4;
+      this.wpnspeed = 12;
+      this.maxspd = 5;
+      this.wpncooldown = 0.5;
+      this.wpndmg = 33;
+    }
+    
+    if(this.weapon === "Rock Thrower") {
+      this.wpnpower = 4;
+      this.wpnspeed = 12;
+      this.maxspd = 4;
+      this.wpncooldown = 0.25;
+      this.wpndmg = 25;
+    }
+    
+    if(this.weapon === "Rock Minigun") {
+      this.wpnpower = 4;
+      this.wpnspeed = 12;
+      this.maxspd = 3;
+      this.wpncooldown = 0.01;
+      this.wpndmg = 10;
+    }
     
     for(var i = 0; i < regionBounds.length; i++) {
       for(var j = 0; j < regionBounds[i].length; j++) {
@@ -161,7 +192,7 @@ function Player(x, y) {
     this.y += this.vspd;
   }
 
-  this.draw = function(camera) {
+  this.draw = function(camera) {    
     stroke(0);
     fill(255);
     strokeWeight(1);
@@ -200,6 +231,9 @@ function Player(x, y) {
 }
 
 function shootBullet(player, gameObjects, camera) {
+  if(player.weapon === "Rock Minigun" && !mouseIsPressed)
+    return;
+  
   if(player.wpncooldowntimer < frameRate() * player.wpncooldown)
     return;
   

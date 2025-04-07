@@ -99,8 +99,8 @@ function update() {
 
       for(var i = 0; i < gameObjects.length; i++) {
         gameObjects[i].update(gameObjects, player);
-    }
-    
+      }
+       
     alert.update();
   }
   if(gameState === "game_over") {
@@ -160,6 +160,9 @@ function mouseClicked(event) {
 
 function draw() {
   update();
+  
+  if(player.weapon === "Rock Minigun")
+      shootBullet(gameObjects, player, camera);
 
   if(gameState == "game") {
     background(0);
