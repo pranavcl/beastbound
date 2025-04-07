@@ -20,7 +20,7 @@ var keys = {
   enter: false
 };
 
-var mySounds = {};
+// var mySounds = {};
 
 function preload(){
   // ================ IMAGES ================
@@ -93,7 +93,7 @@ function preload(){
   
   // ================ SOUNDS ================
   
-  mySounds.pause = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/ui_switching_options.mp3?v=1744067811849");
+  // mySounds.pause = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/ui_switching_options.mp3?v=1744067811849");
 }
 
 function generateMap() {
@@ -263,7 +263,7 @@ function keyReleased(event) {
       break;
     case 27:
       paused = !paused;
-      mySounds.pause.play();
+      // mySounds.pause.play();
       break;
     case 49: // 1
       if(!paused)
