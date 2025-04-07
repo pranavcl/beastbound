@@ -77,6 +77,15 @@ function preload(){
   
   images.camel_right = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/camel_right.png?v=1744064594405");
   images.camel_left = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/camel_left.png?v=1744064602054");
+  
+  images.jaguar_right = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/jaguar_right.png?v=1744064940820");
+  images.jaguar_left = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/jaguar_left.png?v=1744064931914");
+  
+  images.bear_right = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Polarbear_right.gif?v=1744065209055");
+  images.bear_left = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Polarbear_left.gif?v=1744065229511");
+  
+  images.scorpion_right = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Scorpian_right.gif?v=1744065277090");
+  images.scorpion_left = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Scorpian_left.gif?v=1744065281453");
 }
 
 function generateMap() {

@@ -51,8 +51,8 @@ function Animal(x, y, type) {
     this.wpndmg = 50;
     this.wpncooldown = 0.5;
     this.wpncooldowntimer = 0;
-    this.width = 48;
-    this.height = 48;
+    this.width = 64;
+    this.height = 64;
     this.vision = 1000;
     this.expAmt = parseInt(5 + Math.random()*10);
   }
@@ -101,13 +101,31 @@ function Animal(x, y, type) {
     fill(255, 0, 0);
     strokeWeight(1);
     if(this.type === "Wild Monkey")
-       image(images.monkey_anim, this.x - camera.x, this.y - camera.y, 48, 48);
+       image(images.monkey_anim, this.x - camera.x, this.y - camera.y, this.width, this.height);
     
     if(this.type === "Mad Camel" && this.hspd > 0)
-      image(images.camel_right, this.x - camera.x, this.y - camera.y, 48, 48);
+      image(images.camel_right, this.x - camera.x, this.y - camera.y, this.width, this.height);
     
     if(this.type === "Mad Camel" && this.hspd < 0)
-      image(images.camel_left, this.x - camera.x, this.y - camera.y, 48, 48);
+      image(images.camel_left, this.x - camera.x, this.y - camera.y, this.width, this.height);
+    
+    if(this.type === "Jaguar" && this.hspd > 0)
+      image(images.jaguar_right, this.x - camera.x, this.y - camera.y, this.width, this.height);
+    
+    if(this.type === "Jaguar" && this.hspd < 0)
+      image(images.jaguar_left, this.x - camera.x, this.y - camera.y, this.width, this.height);
+    
+    if(this.type === "Polar Bear" && this.hspd > 0)
+      image(images.bear_right, this.x - camera.x, this.y - camera.y, this.width, this.height);
+    
+    if(this.type === "Polar Bear" && this.hspd < 0)
+      image(images.bear_left, this.x - camera.x, this.y - camera.y, this.width, this.height);
+    
+    if(this.type === "Scorpion" && this.hspd > 0)
+      image(images.scorpion_right, this.x - camera.x, this.y - camera.y, this.width, this.height);
+    
+    if(this.type === "Scorpion" && this.hspd < 0)
+      image(images.scorpion_left, this.x - camera.x, this.y - camera.y, this.width, this.height);
     
     // Draw HP bar
     
