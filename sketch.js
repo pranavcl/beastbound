@@ -33,6 +33,8 @@ function preload(){
   
   images.heart = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/heart.png?v=1744050629874");
   images.armor = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/armor.png?v=1744050838731");
+  images.stamina = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/stamina%20(2).png?v=1744052712136");
+  images.exp = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/exp.png?v=1744052992524");
 }
 
 function generateMap() {
@@ -219,7 +221,8 @@ function draw() {
     stroke(0);
     strokeWeight(2);
     fill(255);
-    text("EXP: " + exp, BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*7);
+    text("EXP: " + exp, BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*5.5);
+    image(images.exp, 8, WINDOW_HEIGHT - BLOCK_SIZE*2 - 4, BLOCK_SIZE*1.5, BLOCK_SIZE*1.5)
 
     // DRAW HEALTH BAR
     
@@ -261,6 +264,9 @@ function draw() {
     noStroke();
     fill(0);
     rect(BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE - 8, BLOCK_SIZE*12, BLOCK_SIZE);
+    
+    image(images.stamina, 8, WINDOW_HEIGHT - BLOCK_SIZE - 16, BLOCK_SIZE*1.5, BLOCK_SIZE*1.5);
+    
     fill("#81E4DA");
     rect(BLOCK_SIZE*2 + 4, WINDOW_HEIGHT - BLOCK_SIZE - 4, (player.stamina/100)*(BLOCK_SIZE*12) - 8, BLOCK_SIZE - 8);
     

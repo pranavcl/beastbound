@@ -160,6 +160,8 @@ function Player(x, y) {
         this.sprintModifier = 1;
         setAlert("You're out of stamina!", 1, 1, "staminaAlert");
       }
+    } else {
+      this.sprintModifier = 1;
     }
     
     if(this.keys.left) this.hspd = -(this.maxspd*this.sprintModifier);
