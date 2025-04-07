@@ -30,6 +30,10 @@ function preload(){
   images.monkey_anim = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/goofy_monkey.gif?1743849538046");
 }
 
+function generateMap() {
+  
+}
+
 function startGame() {
   gameObjects = [];
   
@@ -41,6 +45,8 @@ function startGame() {
   alert = new Alert();
   crafting = new Crafting(500, 600);
   //resource = new Resource(200, 200, 0);
+  
+  generateMap();
   
   gameObjects.push(camera);
   gameObjects.push(ammo);
