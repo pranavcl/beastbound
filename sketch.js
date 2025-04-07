@@ -48,22 +48,22 @@ function startGame() {
   tiles = [];
   
   player = new Player(330*BLOCK_SIZE, 317*BLOCK_SIZE);
-  camera = new Camera(player.x - WINDOW_WIDTH/2 + 24, player.y - WINDOW_HEIGHT/2 + 24);
+  camera = new Camera();
   
   //animal = new Animal(0, 0, "Wild Monkey");
-  ammo = new Ammo(100, 600);
+  ammo = new Ammo(player.x - 10*BLOCK_SIZE, player.y + 4*BLOCK_SIZE);
   alert = new Alert();
-  crafting = new Crafting(500, 600);
+  crafting = new Crafting(player.x + 5*BLOCK_SIZE, player.y + 5*BLOCK_SIZE);
   //resource = new Resource(200, 200, 0);
   
   generateMap();
   
-  gameObjects.push(camera);
   gameObjects.push(ammo);
   //gameObjects.push(resource);
   gameObjects.push(crafting);
   //gameObjects.push(animal);
   gameObjects.push(player);
+  gameObjects.push(camera);
   
   ALERTS = [{msg: "WASD to move, LMB to shoot", timer: 0, expiry: 3, priority: 1, id: "tips"}];
   

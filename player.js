@@ -1,7 +1,5 @@
 /* global MAP_SIZE BLOCK_SIZE stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo Resource exp*/
 
-var regionArray = ["Scrubs"];
-
 function Player(x, y) {
   this.x = x;
   this.y = y;
