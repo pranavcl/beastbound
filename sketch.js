@@ -34,6 +34,11 @@ function preload(){
   
   images.basic_tileset = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/basic_tileset.png?v=1744007138775");
   images.layer1_tileset = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Tileset1.png?v=1744055725350");
+  images.layer2_tileset = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Tileset2.png?v=1744055733709");
+  images.layer3_tileset = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Tileset3.png?v=1744055739783");
+  images.layer4_tileset = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Tileset4.png?v=1744055747586");
+  images.layer5_tileset = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Tileset5.png?v=1744055754827");
+  images.layer6_tileset = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/tileset6.png?v=1744055761217");
   
   images.heart = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/heart.png?v=1744050629874");
   images.armor = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/armor.png?v=1744050838731");
@@ -61,7 +66,7 @@ function generateMap() {
     for(var j = 0; j < subArr.length; j++) {
       if(parseInt(subArr[j]) == -1) continue;
       
-      tiles.push(new Tile(j*32, i*32, parseInt(subArr[j])), 0);
+      tiles.push(new Tile(j*32, i*32, parseInt(subArr[j]), 0));
       //if(parseInt(subArr[j]) != 5 && parseInt(subArr[j]) != 33 && parseInt(subArr[j]) != 21 && parseInt(subArr[j]) != 8 && parseInt(subArr[j]) != 7) console.log(i + "," + j + "," + subArr[j])
     }
   }
@@ -74,7 +79,7 @@ function generateMap() {
     for(var j = 0; j < subArr.length; j++) {
       if(parseInt(subArr[j]) == -1) continue;
       
-      tiles.push(new Tile(j*32, i*32, parseInt(subArr[j])), 1);
+      tiles.push(new Tile(j*32, i*32, parseInt(subArr[j]), 1));
     }
   }
   
