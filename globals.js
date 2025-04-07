@@ -51,3 +51,14 @@ function removeAlert(id) {
       return;
     }
 }
+
+function isInside(x1, x2, x3, x4, x5, x6) {
+  // Determine the rectangle bounds (min and max for x and y)
+  const minX = Math.min(x3, x5);
+  const maxX = Math.max(x3, x5);
+  const minY = Math.min(x4, x6);
+  const maxY = Math.max(x4, x6);
+
+  // Check if the point (x1, x2) lies within the rectangle bounds
+  return x1 >= minX && x1 <= maxX && x2 >= minY && x2 <= maxY;
+}

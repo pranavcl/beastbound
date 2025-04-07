@@ -1,4 +1,4 @@
-/* global MAP_SIZE BLOCK_SIZE stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo Resource exp*/
+/* global isInside MAP_SIZE BLOCK_SIZE stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo Resource exp*/
 
 var regionBounds = [
   [[221, 218, 431, 413]], 
@@ -93,7 +93,7 @@ function Player(x, y) {
     if(this.weapon === "Hands") {
       this.wpnpower = 0;
       this.wpnspeed = 6;
-      this.maxspd = 4;
+      this.maxspd = 20;
       this.wpncooldown = 1;
       this.wpndmg = 20;
     }
