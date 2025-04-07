@@ -25,9 +25,8 @@ function Ammo(x, y) {
     
     image(images.bunch[this.sprite], this.x - camera.x, this.y - camera.y, BLOCK_SIZE*2, BLOCK_SIZE*2);
     
-    fill(255);
-    strokeWeight(2);
-    stroke(0);
+    fill(0);
+    noStroke();
     textAlign(CENTER, CENTER);
     textSize(12);
     text("Pile of Rocks", this.x - camera.x + this.width/2, this.y - camera.y + this.height + 16);

@@ -57,6 +57,14 @@ function preload(){
   images.map11 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/11.png?v=1744059511489");
   
   images.bunch = [images.bunch1, images.bunch2, images.bunch3];
+  
+  images.timber = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Timber.png?v=1744062077580");
+  images.leaf = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Leaf.png?v=1744062086291");
+  images.leather = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Leather.png?v=1744062094723");
+  images.spring = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Spring.png?v=1744062101140");
+  images.metal_scraps = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/metal_scraps.png?v=1744062107999");
+  
+  
 }
 
 function generateMap() {
