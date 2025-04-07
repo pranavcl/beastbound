@@ -100,9 +100,10 @@ function Player(x, y) {
     
     for(var i = 0; i < regionBounds.length; i++) {
       for(var j = 0; j < regionBounds[i].length; j++) {
-        if(isInside(this.x, this.y, regionBounds[i][0], regionBounds[i][1], regionBounds[i][2], regionBounds[i][3])) {
+        if(isInside(this.x, this.y, regionBounds[i][j][0]*32, regionBounds[i][j][1]*32, regionBounds[i][j][2]*32, regionBounds[i][j][3]*32)) {
           this.region = i;
           this.regioncooldown = cooldowns[i];
+          // console.log("Region changed");
         }
       }
     }
