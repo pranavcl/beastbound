@@ -74,6 +74,9 @@ function preload(){
   images.rocks = [images.rock1, images.rock2, images.rock3];
   
   images.resources = [images.timber, images.leaf, images.leather, images.rope, images.spring, images.metal_scraps];
+  
+  images.camel_right = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/camel_right.png?v=1744064594405");
+  images.camel_left = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/camel_left.png?v=1744064602054");
 }
 
 function generateMap() {

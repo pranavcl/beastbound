@@ -36,8 +36,30 @@ function Animal(x, y, type) {
   }
   
   if(this.type == "Jaguar") {
+    this.maxspd = 6;
+    this.wpndmg = 30;
+    this.wpncooldown = 0.5;
+    this.wpncooldowntimer = 0;
+    this.width = 48;
+    this.height = 48;
+    this.vision = 1000;
+    this.expAmt = parseInt(5 + Math.random()*10);
+  }
+  
+  if(this.type == "Polar Bear") {
     this.maxspd = 3;
-    this.wpndmg = 20;
+    this.wpndmg = 50;
+    this.wpncooldown = 0.5;
+    this.wpncooldowntimer = 0;
+    this.width = 48;
+    this.height = 48;
+    this.vision = 1000;
+    this.expAmt = parseInt(5 + Math.random()*10);
+  }
+  
+  if(this.type == "Scorpion") {
+    this.maxspd = 3;
+    this.wpndmg = 80;
     this.wpncooldown = 1;
     this.wpncooldowntimer = 0;
     this.width = 48;
@@ -78,9 +100,14 @@ function Animal(x, y, type) {
     stroke(0);
     fill(255, 0, 0);
     strokeWeight(1);
-    if(this.type === "Wild Monkey") {
+    if(this.type === "Wild Monkey")
        image(images.monkey_anim, this.x - camera.x, this.y - camera.y, 48, 48);
-    }
+    
+    if(this.type === "Mad Camel" && this.hspd > 0)
+      image(images.camel_right, this.x - camera.x, this.y - camera.y, 48, 48);
+    
+    if(this.type === "Mad Camel" && this.hspd < 0)
+      image(images.camel_left, this.x - camera.x, this.y - camera.y, 48, 48);
     
     // Draw HP bar
     
