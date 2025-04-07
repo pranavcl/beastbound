@@ -1,5 +1,5 @@
 Final todo list
-- Finalize crafting
+- ~~Finalize crafting~~
 - Make pump action slingshot more reliable
 - Add 4 other animals
 - Change sprites for crafting table (workshop), bunches of rocks, throwing rocks, timber, leaves, leather, rope, springs, metal scraps. Add glow to resources to incentivize user to pick it up
