@@ -32,7 +32,7 @@ function Animal(x, y, type) {
     this.width = 48;
     this.height = 48;
     this.vision = 1000;
-    this.expAmt = parseInt(5 + Math.random()*10);
+    this.expAmt = parseInt(15 + Math.random()*20);
     
     this.hp = 125;
     this.maxhp = 125;
@@ -46,7 +46,7 @@ function Animal(x, y, type) {
     this.width = 48;
     this.height = 48;
     this.vision = 1000;
-    this.expAmt = parseInt(5 + Math.random()*10);
+    this.expAmt = parseInt(25 + Math.random()*30);
     
     this.hp = 150;
     this.maxhp = 150;
@@ -60,7 +60,7 @@ function Animal(x, y, type) {
     this.width = 64;
     this.height = 64;
     this.vision = 1000;
-    this.expAmt = parseInt(5 + Math.random()*10);
+    this.expAmt = parseInt(35 + Math.random()*40);
     
     this.hp = 200;
     this.maxhp = 200;
@@ -74,7 +74,7 @@ function Animal(x, y, type) {
     this.width = 48;
     this.height = 48;
     this.vision = 1000;
-    this.expAmt = parseInt(5 + Math.random()*10);
+    this.expAmt = parseInt(45 + Math.random()*50);
     
     this.hp = 150;
     this.maxhp = 150;
