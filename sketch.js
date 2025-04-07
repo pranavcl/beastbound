@@ -269,7 +269,7 @@ function draw() {
     }
         
     for(var i = 0; i < gameObjects.length; i++) {
-      if(gameObjects[i].x - camera.x > -100 && gameObjects[i].x - camera.x < WINDOW_WIDTH + 100 && gameObjects[i].y - camera.y > -100 && gameObjects[i].y - camera.y < WINDOW_HEIGHT + 100)
+      if(gameObjects[i].x - camera.x > -200 && gameObjects[i].x - camera.x < WINDOW_WIDTH + 200 && gameObjects[i].y - camera.y > -200 && gameObjects[i].y - camera.y < WINDOW_HEIGHT + 200)
         gameObjects[i].draw(camera);
     }
     

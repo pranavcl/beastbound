@@ -21,6 +21,7 @@ function Alert() {
     
     if(ALERTS[this.impAlertIndex].timer > ALERTS[this.impAlertIndex].expiry * frameRate()) {
       ALERTS.splice(this.impAlertIndex, 1);
+      this.impAlertPriority = -100;
     }
   }
   

@@ -53,7 +53,7 @@ function Crafting(x, y) {
         weaponsUnlocked=1;
         player.weapon = "Basic Slingshot";
       } else {
-        setAlert("You don't have sufficient materials!", 1, 2, "insufficientAlert");
+        setAlert("You don't have sufficient materials!", 1, 10, "insufficientAlert");
       }
     }
     
@@ -67,7 +67,7 @@ function Crafting(x, y) {
         weaponsUnlocked=2;
         player.weapon = "Improved Slingshot";
       } else {
-        setAlert("You don't have sufficient materials!", 1, 2, "insufficientAlert");
+        setAlert("You don't have sufficient materials!", 1, 10, "insufficientAlert");
       }
     }
     
@@ -82,7 +82,7 @@ function Crafting(x, y) {
         weaponsUnlocked=3;
         player.weapon = "Pump-Action Slingshot";
       } else {
-        setAlert("You don't have sufficient materials!", 1, 2, "insufficientAlert");
+        setAlert("You don't have sufficient materials!", 1, 10, "insufficientAlert");
       }
     }
     
@@ -96,7 +96,7 @@ function Crafting(x, y) {
         weaponsUnlocked=4;
         player.weapon = "Rock Thrower";
       } else {
-        setAlert("You don't have sufficient materials!", 1, 2, "insufficientAlert");
+        setAlert("You don't have sufficient materials!", 1, 10, "insufficientAlert");
       }
     }
     
@@ -110,7 +110,7 @@ function Crafting(x, y) {
         weaponsUnlocked=5;
         player.weapon = "Rock Minigun";
       } else {
-        setAlert("You don't have sufficient materials!", 1, 2, "insufficientAlert");
+        setAlert("You don't have sufficient materials!", 1, 10, "insufficientAlert");
       }
     }
   }

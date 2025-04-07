@@ -95,7 +95,7 @@ function Player(x, y) {
     if(this.weapon === "Hands") {
       this.wpnpower = 0;
       this.wpnspeed = 6;
-      this.maxspd = 20;
+      this.maxspd = 4;
       this.wpncooldown = 1;
       this.wpndmg = 20;
     }
@@ -302,7 +302,7 @@ function shootBullet(player, gameObjects, camera) {
 function generateMobAmmoResource(gameObjects, player) {
   // mob gen
   
-  var animalArray = ["Wild Monkey"];
+  var animalArray = ["Wild Monkey", "Mad Camel", "Jaguar", "Polar Bear", "Scorpion"];
   
   var randomness = parseInt(Math.random()*(regionBounds[player.region].length));
   

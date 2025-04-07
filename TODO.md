@@ -6,6 +6,6 @@ Final todo list
 - ~~Add health bar and icon for health as a plus, armor bar and icon for armor as a metal chestplate, EXP icon as a star and weapon icon~~
 - Main menu
 - Splash screen
-- Spawn berries for increasing HP
+- ~~Spawn berries for increasing HP~~
 - ~~Add sprinting, stamina, stamina bar~~
 - ~~Add alerts for picking up resources~~

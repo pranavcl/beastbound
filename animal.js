@@ -23,7 +23,28 @@ function Animal(x, y, type) {
     this.vision = 1000;
     this.expAmt = parseInt(5 + Math.random()*10);
   }
- 
+  
+  if(this.type == "Mad Camel") {
+    this.maxspd = 4;
+    this.wpndmg = 30;
+    this.wpncooldown = 0.8;
+    this.wpncooldowntimer = 0;
+    this.width = 48;
+    this.height = 48;
+    this.vision = 1000;
+    this.expAmt = parseInt(5 + Math.random()*10);
+  }
+  
+  if(this.type == "Jaguar") {
+    this.maxspd = 3;
+    this.wpndmg = 20;
+    this.wpncooldown = 1;
+    this.wpncooldowntimer = 0;
+    this.width = 48;
+    this.height = 48;
+    this.vision = 1000;
+    this.expAmt = parseInt(5 + Math.random()*10);
+  }
   
   this.update = function(gameObjects) {
     this.wpncooldowntimer++;
