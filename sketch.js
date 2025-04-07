@@ -182,7 +182,7 @@ function draw() {
   update();
 
   if(gameState == "game") {
-    background(0);
+    background(255);
 
     for(var i = 0; i < tiles.length; i++) {
       if(tiles[i].x - camera.x >= -BLOCK_SIZE && tiles[i].x - camera.x <= WINDOW_WIDTH + BLOCK_SIZE && tiles[i].y - camera.y >= -BLOCK_SIZE && tiles[i].y - camera.y <= WINDOW_HEIGHT + BLOCK_SIZE)
