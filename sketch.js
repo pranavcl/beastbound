@@ -143,7 +143,7 @@ function startGame() {
   gameObjects.push(crafting);
   gameObjects.push(camera);
   
-  ALERTS = [{msg: "WASD to move, LMB to shoot, SHIFT to sprint", timer: 0, expiry: 3, priority: 1, id: "tips"}];
+  ALERTS = [{msg: "WASD to move, LMB to shoot, SHIFT to sprint, 1-6 to switch weapons", timer: 0, expiry: 3, priority: 1, id: "tips"}];
   
   animalsKilled = 0;
   score = 0;
@@ -403,6 +403,7 @@ function draw() {
       textAlign(CENTER, CENTER);
       textSize(18);
       text("Paused", WINDOW_WIDTH/2, WINDOW_HEIGHT/2);
+      textAlign(LEFT, BASELINE);
     }
   }
   else if(gameState == "game_over") {
