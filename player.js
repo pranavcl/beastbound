@@ -3,8 +3,11 @@
 var regionBounds = [
   [[221, 218, 431, 413]], 
   [[140, 144, 507, 217], [140, 217, 220, 487], [221, 414, 507, 487], [432, 413, 507, 218]], 
-  [[315, 0, 629, 144], [629, 144, 508, 322]], [[314, 0, 0, 144], [0, 144, 139, 487]]
+  [[315, 0, 629, 144], [629, 144, 508, 322]], [[314, 0, 0, 144], [0, 144, 139, 487]],
+  [[0, 488, 630, 630], [509, 324, 487, 630]]
 ];
+
+var cooldowns = [5, 5, 5, 5];
 
 function Player(x, y) {
   this.x = x;
@@ -95,13 +98,13 @@ function Player(x, y) {
       this.wpndmg = 20;
     }
     
-    if(this.x >= -1000 && this.y >= -1000 && this.x <= 1000 && this.y <= 1000) {
-      this.region = 0;
-      this.regioncooldown = 5;
-      this.regionx1 = -1000;
-      this.regiony1 = -1000;
-      this.regionx2 = 1000;
-      this.regiony2 = 1000;
+    for(var i = 0; i < regionBounds.length; i++) {
+      for(var j = 0; j < regionBounds[i].length; j++) {
+        if(isInside(this.x, this.y, regionBounds[i][0], regionBounds[i][1], regionBounds[i][2], regionBounds[i][3])) {
+          this.region = i;
+          this.regioncooldown = cooldowns[i];
+        }
+      }
     }
     
     if(this.keys.left) this.hspd = -this.maxspd;
