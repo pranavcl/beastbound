@@ -1,4 +1,4 @@
-/* global color lerpColor map distance WINDOW_WIDTH BLOCK_SIZE noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE BASIC_MAP Tile*/
+/* global image color lerpColor map distance WINDOW_WIDTH BLOCK_SIZE noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE BASIC_MAP Tile*/
 
 var player, camera, ammo, crafting, alert, resource;
 
@@ -30,6 +30,9 @@ function preload(){
   images.kenny_wb = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_walking_backward.gif?1743847437329");
   images.monkey_anim = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/goofy_monkey.gif?1743849538046");
   images.basic_tileset = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/basic_tileset.png?v=1744007138775");
+  
+  images.heart = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/heart.png?v=1744050629874");
+  images.armor = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/armor.png?v=1744050838731");
 }
 
 function generateMap() {
@@ -209,14 +212,20 @@ function draw() {
     
     // DRAW EXP TEXT
     
+    textSize(BLOCK_SIZE-4);
     
-    text("EXP: " + exp, BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*6);
+    stroke(0);
+    strokeWeight(2);
+    fill(255);
+    text("EXP: " + exp, BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*7);
 
     // DRAW HEALTH BAR
     
     noStroke();
     fill(0);
     rect(BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*6, BLOCK_SIZE*12, BLOCK_SIZE*1.5);
+    
+    image(images.heart, 8, WINDOW_HEIGHT - BLOCK_SIZE*6, BLOCK_SIZE*1.5, BLOCK_SIZE*1.5);
     
     var green = color("#7DDA58");
     var yellow = color("#FFDE59");
@@ -239,6 +248,9 @@ function draw() {
     noStroke();
     fill(0);
     rect(BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*4, BLOCK_SIZE*12, BLOCK_SIZE*1.5);
+    
+    image(images.armor, 8, WINDOW_HEIGHT - BLOCK_SIZE*4, BLOCK_SIZE*1.5, BLOCK_SIZE*1.5);
+    
     fill("#FFFFFF");
     rect(BLOCK_SIZE*2 + 4, WINDOW_HEIGHT - BLOCK_SIZE*4 + 4, (player.armor != 0) ? ((player.armor/100)*(BLOCK_SIZE*12) - 8) : 0, BLOCK_SIZE*1.5 - 8);
     
@@ -254,6 +266,11 @@ function draw() {
     textSize(18);
     
     var inventory = "Inventory\n\n";
+    
+    fill(0, 0, 0, 140);
+    rect(760, 0, 200, 200);
+    
+    fill(255);
     
     for(var i = 0; i < player.inventory.length; i++) {
       inventory += inventoryArray[i] + " x" + player.inventory[i] + "\n";
