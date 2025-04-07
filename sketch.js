@@ -225,9 +225,9 @@ function draw() {
     
     noStroke();
     fill(0);
-    rect(BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*6, BLOCK_SIZE*12, BLOCK_SIZE);
+    rect(BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*5 + 4, BLOCK_SIZE*12, BLOCK_SIZE);
     
-    image(images.heart, 8, WINDOW_HEIGHT - BLOCK_SIZE*6 - 8, BLOCK_SIZE*1.5, BLOCK_SIZE*1.5);
+    image(images.heart, 8, WINDOW_HEIGHT - BLOCK_SIZE*5 - 4, BLOCK_SIZE*1.5, BLOCK_SIZE*1.5);
     
     var green = color("#7DDA58");
     var yellow = color("#FFDE59");
@@ -243,7 +243,7 @@ function draw() {
     }
     
     fill(currentColor);
-    rect(BLOCK_SIZE*2 + 4, WINDOW_HEIGHT - BLOCK_SIZE*6 + 4, (player.hp/100)*(BLOCK_SIZE*12) - 8, BLOCK_SIZE - 8);
+    rect(BLOCK_SIZE*2 + 4, WINDOW_HEIGHT - BLOCK_SIZE*5 + 8, (player.hp/100)*(BLOCK_SIZE*12) - 8, BLOCK_SIZE - 8);
     
     // DRAW ARMOR BAR
     
