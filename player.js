@@ -98,6 +98,15 @@ function Player(x, y) {
       this.wpndmg = 20;
     }
     
+    if(this.weapon === "Basic Slingshot") {
+      this.wpnpower = 1;
+      this.wpnspeed = 8;
+      this.maxspd = 5;
+      this.wpncooldown = 0.75;
+      this.wpndmg = 25;
+    }
+    
+    
     for(var i = 0; i < regionBounds.length; i++) {
       for(var j = 0; j < regionBounds[i].length; j++) {
         if(isInside(this.x, this.y, regionBounds[i][j][0]*32, regionBounds[i][j][1]*32, regionBounds[i][j][2]*32, regionBounds[i][j][3]*32)) {
