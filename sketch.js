@@ -1,4 +1,4 @@
-/* global noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE BASIC_MAP Tile*/
+/* global distance WINDOW_WIDTH noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE BASIC_MAP Tile*/
 
 var player, camera, ammo, crafting, alert, resource;
 
@@ -163,7 +163,8 @@ function draw() {
     background(WINDOW_COLOR);
 
     for(var i = 0; i < gameObjects.length; i++) {
-      gameObjects[i].draw(camera);
+      if(gameObjects[i].x - camera.x >= 0 && gameObjects[i].x - camera.x <= WINDOW_WIDTH && gameObjects[i].y - camera.y >= 0 && gameObjects[i].y - camera.y <= WINDOW_HEIGHT)
+        gameObjects[i].draw(camera);
     }
     
     // =================== DRAW HUD ===================
