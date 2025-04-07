@@ -26,7 +26,7 @@ function Rock(x, y, hspd, vspd, power, damage) {
         if(obj.hp <= 0) {
           gameObjects.splice(i, 1);
           score += obj.expAmt; exp += obj.expAmt;
-          setAlert("KILL! +" + obj.expAmt + "EXP");
+          setAlert("KILL! +" + obj.expAmt + "EXP", 3, 4, "killAlert");
           animalsKilled++;
         }
         else {

@@ -1,4 +1,4 @@
-/*global rect fill text noStroke stroke strokeWeight textAlign CENTER LEFT BASELINE isColliding setAlert removeAlert*/
+/*global rect fill text noStroke stroke strokeWeight textAlign CENTER LEFT BASELINE isColliding setAlert removeAlert exp*/
 
 var recipes = ["Basic Slingshot", "Improved Slingshot", "Pump-Action Slingshot", "Rock Thrower", "Rock Minigun"];
 
@@ -44,10 +44,10 @@ function Crafting(x, y) {
     if(player.weapon === "Rock Minigun") return;
     
     if(player.weapon === "Hands") {
-      if(player.inventory[0] >= 3 && player.inventory[1] >= 2 && player.exp >= 200) {
+      if(player.inventory[0] >= 3 && player.inventory[1] >= 2 && exp >= 200) {
         player.inventory[0] -= 3;
         player.inventory[1] -= 2;
-        player.exp -= 200;
+        exp -= 200;
         
         setAlert("You crafted a Basic Slingshot!", 5, 15, "crafted");
         player.weapon = "Basic Slingshot";
@@ -56,11 +56,11 @@ function Crafting(x, y) {
       }
     }
     
-    if(player.weapon === "Basic Slingshot") {
-      if(player.inventory[0] >= 3 && player.inventory[2] >= 2 && player.exp >= 300) {
+    else if(player.weapon === "Basic Slingshot") {
+      if(player.inventory[0] >= 3 && player.inventory[2] >= 2 && exp >= 300) {
         player.inventory[0] -= 3;
         player.inventory[2] -= 2;
-        player.exp -= 300;
+        exp -= 300;
         
         setAlert("You crafted an Improved Slingshot!", 5, 15, "crafted");
         player.weapon = "Improved Slingshot";
@@ -69,12 +69,12 @@ function Crafting(x, y) {
       }
     }
     
-    if(player.weapon === "Improved Slingshot") {
-      if(player.inventory[0] >= 3 && player.inventory[2] >= 3 && player.inventory[3] >= 2 && player.exp >= 500) {
+    else if(player.weapon === "Improved Slingshot") {
+      if(player.inventory[0] >= 3 && player.inventory[2] >= 3 && player.inventory[3] >= 2 && exp >= 500) {
         player.inventory[0] -= 3;
         player.inventory[2] -= 3;
         player.inventory[3] -= 2;
-        player.exp -= 500;
+        exp -= 500;
         
         setAlert("You crafted a Pump-Action Slingshot!", 5, 15, "crafted");
         player.weapon = "Pump-Action Slingshot";
@@ -83,11 +83,11 @@ function Crafting(x, y) {
       }
     }
     
-    if(player.weapon === "Pump-Action Slingshot") {
-      if(player.inventory[0] >= 1 && player.inventory[4] >= 2 && player.exp >= 700) {
+    else if(player.weapon === "Pump-Action Slingshot") {
+      if(player.inventory[0] >= 1 && player.inventory[4] >= 2 && exp >= 700) {
         player.inventory[0] -= 1;
         player.inventory[4] -= 2;
-        player.exp -= 700;
+        exp -= 700;
         
         setAlert("You crafted a Rock Thrower!", 5, 15, "crafted");
         player.weapon = "Rock Thrower";
@@ -96,11 +96,11 @@ function Crafting(x, y) {
       }
     }
     
-    if(player.weapon === "Rock Thrower") {
-      if(player.inventory[5] >= 5 && player.inventory[4] >= 3 && player.exp >= 1000) {
+    else if(player.weapon === "Rock Thrower") {
+      if(player.inventory[5] >= 5 && player.inventory[4] >= 3 && exp >= 1000) {
         player.inventory[5] -= 5;
         player.inventory[4] -= 3;
-        player.exp -= 1000;
+        exp -= 1000;
         
         setAlert("You crafted a Rock Minigun!", 5, 15, "crafted");
         player.weapon = "Rock Minigun";
