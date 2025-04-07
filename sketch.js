@@ -61,10 +61,17 @@ function preload(){
   images.timber = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Timber.png?v=1744062077580");
   images.leaf = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Leaf.png?v=1744062086291");
   images.leather = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Leather.png?v=1744062094723");
+  images.rope = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/rope.png?v=1744062580516");
   images.spring = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Spring.png?v=1744062101140");
   images.metal_scraps = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/metal_scraps.png?v=1744062107999");
   
+  images.rock1 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/throwingrock.png?v=1744062684109");
+  images.rock2 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/throwingrock2.png?v=1744062693432");
+  images.rock3 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/throwingrock3.png?v=1744062704747");
   
+  images.rocks = [images.rock1, images.rock2, images.rock3];
+  
+  images.resources = [images.timber, images.leaf, images.leather, images.rope, images.spring, images.metal_scraps];
 }
 
 function generateMap() {

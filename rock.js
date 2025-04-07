@@ -1,4 +1,4 @@
-/* global fill rect noStroke isColliding score exp animalsKilled setAlert*/
+/* global fill rect noStroke isColliding score exp animalsKilled setAlert image images*/
 
 function Rock(x, y, hspd, vspd, power, damage) {
   this.x = x;
@@ -12,6 +12,7 @@ function Rock(x, y, hspd, vspd, power, damage) {
   this.moving = true;
   this.useless = false;
   this.type = "Throwing Rock";
+  this.texture = Math.floor(Math.random()*3);
   
   this.update = function(gameObjects) {
     if(!this.moving) return;
@@ -49,8 +50,6 @@ function Rock(x, y, hspd, vspd, power, damage) {
   }
   
   this.draw = function(camera) {
-    noStroke();
-    fill(200);
-    rect(this.x - camera.x, this.y - camera.y, this.width, this.height);
+    image(images.rocks[this.texture], this.x - camera.x, this.y - camera.y, 8, 8);
   }
  }
