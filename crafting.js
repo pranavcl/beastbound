@@ -116,7 +116,7 @@ function Crafting(x, y) {
   }
   
   this.draw = function(camera) {
-    fill(255, 0, 255);
+    /*fill(255, 0, 255);
     strokeWeight(1);
     stroke(0);
     rect(this.x - camera.x, this.y - camera.y, this.width, this.height);
@@ -124,6 +124,8 @@ function Crafting(x, y) {
     noStroke();
     textAlign(CENTER, CENTER);
     text("Crafting\nTable", this.x - camera.x + this.width/2, this.y - camera.y + this.height/2);
-    textAlign(LEFT, BASELINE);
+    textAlign(LEFT, BASELINE);*/
+    
+    image(images.crafting, this.x - camera.x, this.y - camera.y/*, BLOCK_SIZE*8, BLOCK_SIZE*2*/);
   }
 }

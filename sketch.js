@@ -1,4 +1,4 @@
-/* global image color lerpColor map distance WINDOW_WIDTH BLOCK_SIZE noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE BASIC_MAP Tile*/
+/* global CENTER image color lerpColor map distance WINDOW_WIDTH BLOCK_SIZE noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE BASIC_MAP Tile*/
 
 var player, camera, ammo, crafting, alert, resource;
 
@@ -37,6 +37,7 @@ function preload(){
   images.armor = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/armor.png?v=1744050838731");
   images.stamina = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/stamina%20(2).png?v=1744052712136");
   images.exp = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/exp.png?v=1744052992524");
+  images.crafting = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Craft_workshop.png?v=1744054391156");
 }
 
 function generateMap() {
@@ -118,6 +119,7 @@ function setup() {
 
 function update() {
   if(gameState === "game") {
+    if(!paused) {
       player.keys = keys;
       camera.keys = keys;
 
@@ -126,6 +128,7 @@ function update() {
       }
        
     alert.update();
+    }
   }
   if(gameState === "game_over") {
     gameOver.keys = keys;
@@ -191,7 +194,8 @@ function keyReleased(event) {
 
 
 function mouseClicked(event) {
-  shootBullet(player, gameObjects, camera);
+  if(!paused)
+    shootBullet(player, gameObjects, camera);
 }
 
 function draw() {
@@ -295,8 +299,29 @@ function draw() {
     textSize(12);
     
     alert.draw();
+    
+    if(paused) {
+      fill(0, 0, 0, 150);
+      rect(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
+      fill(255);
+      textAlign(CENTER, CENTER);
+      textSize(18);
+      text("Paused", WINDOW_WIDTH/2, WINDOW_HEIGHT/2);
+    }
   }
   else if(gameState == "game_over") {
     gameOver.draw();
   }
+}
+
+document.onblur = function() {
+  paused = true;
+  keys = {
+    left: false,
+    right: false,
+    up: false,
+    down: false,
+    enter: false,
+    shift: false
+  };
 }
