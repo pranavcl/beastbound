@@ -11,6 +11,8 @@ function Tile(x, y, type) {
   }
   
   this.draw = function(camera) {
+    if(this.type == -1) this.type = 5;
+    
     image(images.basic_tileset, this.x - camera.x, this.y - camera.y, undefined, undefined, parseInt(this.type%8)*32, parseInt(this.type/8)*32);
   }
 }

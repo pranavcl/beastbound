@@ -34,11 +34,15 @@ function preload(){
 
 function generateMap() {
   var lines = BASIC_MAP.split("\n");
+  console.log(lines.length);
   for(var i = 0; i < lines.length; i++) {
     var subArr = lines[i].split(",");
+    console.log(subArr.length);
     
     for(var j = 0; j < subArr.length; j++) {
+      if(parseInt(subArr[j]) == -1) subArr[j] = 5;
       tiles.push(new Tile(j*32, i*32, parseInt(subArr[j])));
+      if(parseInt(subArr[j]) != 5 && parseInt(subArr[j]) != 33 && parseInt(subArr[j]) != 21 && parseInt(subArr[j]) != 8 && parseInt(subArr[j]) != 7) console.log(i + "," + j + "," + subArr[j])
     }
   }
 }
