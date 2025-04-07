@@ -95,7 +95,7 @@ function Player(x, y) {
     if(this.weapon === "Hands") {
       this.wpnpower = 0;
       this.wpnspeed = 6;
-      this.maxspd = 4;
+      this.maxspd = 20;
       this.wpncooldown = 1;
       this.wpndmg = 20;
     }

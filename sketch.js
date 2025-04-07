@@ -51,7 +51,10 @@ function preload(){
   images.bunch2 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/bunch%20of%20rock2.png?v=1744054810094");
   images.bunch3 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/bunch%20of%20rock3.png?v=1744054817088");
   
-  images.game_map = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/map.png?v=1744058497452");
+  images.map00 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/00.png?v=1744059476759");
+  images.map01 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/01.png?v=1744059491538");
+  images.map10 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/10.png?v=1744059501470");
+  images.map11 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/11.png?v=1744059511489");
   
   images.bunch = [images.bunch1, images.bunch2, images.bunch3];
 }
@@ -237,6 +240,11 @@ function draw() {
 
   if(gameState == "game") {
     background(255);
+    
+    image(images.map00, 0 - camera.x, 0 - camera.y);
+    image(images.map01, 0 - camera.x, 10080 - camera.y);
+    image(images.map10, 10080 - camera.x, 0 - camera.y);
+    image(images.map11, 10080 - camera.x, 10080 - camera.y);
 
     for(var i = 0; i < tiles.length; i++) {
       if(tiles[i].x - camera.x >= -BLOCK_SIZE && tiles[i].x - camera.x <= WINDOW_WIDTH + BLOCK_SIZE && tiles[i].y - camera.y >= -BLOCK_SIZE && tiles[i].y - camera.y <= WINDOW_HEIGHT + BLOCK_SIZE)
@@ -247,8 +255,6 @@ function draw() {
       if(gameObjects[i].x - camera.x > -100 && gameObjects[i].x - camera.x < WINDOW_WIDTH + 100 && gameObjects[i].y - camera.y > -100 && gameObjects[i].y - camera.y < WINDOW_HEIGHT + 100)
         gameObjects[i].draw(camera);
     }
-    
-    image(images.game_map, 0, 0, 10080, 10080);
     
     // =================== DRAW HUD ===================
     
