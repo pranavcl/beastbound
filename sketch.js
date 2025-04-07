@@ -81,6 +81,12 @@ function startGame() {
   gameState = "game";
 }
 
+function cleanup() {
+  for(var i = 0; i < gameObjects.length; i++) {
+    
+  }
+}
+
 function setup() {
   var cnv = createCanvas(WINDOW_WIDTH, WINDOW_HEIGHT);
   var ctx = cnv.drawingContext;
@@ -90,6 +96,8 @@ function setup() {
   
   var font = loadFont("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Inter_18pt-Regular.ttf?v=1743851672546");
   textFont(font);
+  
+  setInterval(cleanup, 1000*60);
 }
 
 function update() {
@@ -173,7 +181,8 @@ function draw() {
     }
     
     for(var i = 0; i < gameObjects.length; i++) {
-      gameObjects[i].draw(camera);
+      if(gameObjects[i].x - camera.x > -100 && gameObjects[i].x - camera.x < WINDOW_WIDTH + 100 && gameObjects[i].y - camera.y > -100 && gameObjects[i].y - camera.y < WINDOW_HEIGHT + 100)
+        gameObjects[i].draw(camera);
     }
     
     // =================== DRAW HUD ===================

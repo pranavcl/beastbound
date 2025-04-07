@@ -11,6 +11,7 @@ function Rock(x, y, hspd, vspd, power, damage) {
   this.damage = damage;
   this.moving = true;
   this.useless = false;
+  this.type = "Throwing Rock";
   
   this.update = function(gameObjects) {
     if(!this.moving) return;

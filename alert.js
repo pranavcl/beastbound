@@ -11,6 +11,7 @@ function Alert() {
     for(var i = 0; i < ALERTS.length; i++) {
       if(ALERTS[i].priority > this.impAlertPriority) {
         this.impAlertIndex = i;
+        this.impAlertPriority = ALERTS[i].priority;
       }
     }
     
