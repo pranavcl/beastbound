@@ -207,10 +207,16 @@ function draw() {
     textSize(14);
     text("X: " + player.x + " | Y: " + player.y + "\nRegion: " + player.region + " (" + regionArray[player.region] + ")" + "\n\nEXP: " + exp + "\nHP: " + player.hp + "\nArmor: " + player.armor + "\nStamina: " + parseInt(player.stamina) + "\n\nWeapon: " + player.weapon + "\nWeapon Ammo: " + player.wpnammo + ((player.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + player.wpnpower + "\nWeapon Speed: " + player.wpnspeed + "\nWeapon Cooldown: " + player.wpncooldown + "\nWeapon Damage: " + player.wpndmg, 10, 20);
     
+    // DRAW EXP TEXT
+    
+    
+    text("EXP: " + exp, BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*6);
 
+    // DRAW HEALTH BAR
+    
     noStroke();
     fill(0);
-    rect(BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*4, BLOCK_SIZE*12, BLOCK_SIZE*1.5);
+    rect(BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*6, BLOCK_SIZE*12, BLOCK_SIZE*1.5);
     
     var green = color("#7DDA58");
     var yellow = color("#FFDE59");
@@ -222,14 +228,30 @@ function draw() {
     if (player.hp > 50) {
       currentColor = lerpColor(yellow, green, map(player.hp, 51, 100, 0, 1));
     } else {
-      currentColor = lerpColor(red, red, map(player.hp, 0, 50, 0, 1));
+      currentColor = lerpColor(red, yellow, map(player.hp, 0, 50, 0, 1));
     }
     
     fill(currentColor);
-    rect(BLOCK_SIZE*2 + 4, WINDOW_HEIGHT - BLOCK_SIZE*4 + 4, (player.hp/100)*(BLOCK_SIZE*12) - 8, BLOCK_SIZE*1.5 - 8);
+    rect(BLOCK_SIZE*2 + 4, WINDOW_HEIGHT - BLOCK_SIZE*6 + 4, (player.hp/100)*(BLOCK_SIZE*12) - 8, BLOCK_SIZE*1.5 - 8);
+    
+    // DRAW ARMOR BAR
+    
+    noStroke();
+    fill(0);
+    rect(BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*4, BLOCK_SIZE*12, BLOCK_SIZE*1.5);
+    fill("#FFFFFF");
+    rect(BLOCK_SIZE*2 + 4, WINDOW_HEIGHT - BLOCK_SIZE*4 + 4, (player.armor != 0) ? ((player.armor/100)*(BLOCK_SIZE*12) - 8) : 0, BLOCK_SIZE*1.5 - 8);
+    
+    // DRAW STAMINA BAR
+    
+    noStroke();
+    fill(0);
+    rect(BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*2, BLOCK_SIZE*12, BLOCK_SIZE*1.5);
+    fill("#81E4DA");
+    rect(BLOCK_SIZE*2 + 4, WINDOW_HEIGHT - BLOCK_SIZE*2 + 4, (player.stamina/100)*(BLOCK_SIZE*12) - 8, BLOCK_SIZE*1.5 - 8);
     
     fill(0);
-    textSize(16);
+    textSize(18);
     
     var inventory = "Inventory\n\n";
     
