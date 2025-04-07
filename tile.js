@@ -1,4 +1,4 @@
-/*global images image*/
+/*global images image BLOCK_SIZE*/
 
 function Tile(x, y, type) {
   this.x = x;
@@ -11,8 +11,8 @@ function Tile(x, y, type) {
   }
   
   this.draw = function(camera) {
-    if(this.type == -1) this.type = 5;
+    if(this.type != 5 && this.type != 33 && this.type != 21 && this.type != 8 && this.type != 7) console.log(this.x + "," + this.y + "," + this.type)
     
-    image(images.basic_tileset, this.x - camera.x, this.y - camera.y, undefined, undefined, parseInt(this.type%8)*32, parseInt(this.type/8)*32);
+    image(images.basic_tileset, this.x - camera.x, this.y - camera.y, undefined, undefined, parseInt(this.type%8)*BLOCK_SIZE+1, parseInt(this.type/8)*BLOCK_SIZE+1, BLOCK_SIZE-1, BLOCK_SIZE-1);
   }
 }
