@@ -1,4 +1,4 @@
-/* global CENTER image color lerpColor map distance WINDOW_WIDTH BLOCK_SIZE noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE BASIC_MAP Tile*/
+/* global LAYER1 CENTER image color lerpColor map distance WINDOW_WIDTH BLOCK_SIZE noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE BASIC_MAP Tile*/
 
 var player, camera, ammo, crafting, alert, resource;
 
@@ -31,7 +31,9 @@ function preload(){
   images.kenny_wr = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_walking_right.gif?1743847463340");
   images.kenny_wb = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_walking_backward.gif?1743847437329");
   images.monkey_anim = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/goofy_monkey.gif?1743849538046");
+  
   images.basic_tileset = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/basic_tileset.png?v=1744007138775");
+  images.layer1_tileset = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Tileset1.png?v=1744055725350");
   
   images.heart = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/heart.png?v=1744050629874");
   images.armor = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/armor.png?v=1744050838731");
@@ -48,6 +50,8 @@ function preload(){
 }
 
 function generateMap() {
+  // Ground Layer
+  
   var lines = BASIC_MAP.split("\n");
   //console.log(lines.length);
   for(var i = 0; i < lines.length; i++) {
@@ -55,11 +59,26 @@ function generateMap() {
     //console.log(subArr.length);
     
     for(var j = 0; j < subArr.length; j++) {
-      if(parseInt(subArr[j]) == -1) subArr[j] = 5;
-      tiles.push(new Tile(j*32, i*32, parseInt(subArr[j])));
+      if(parseInt(subArr[j]) == -1) continue;
+      
+      tiles.push(new Tile(j*32, i*32, parseInt(subArr[j])), 0);
       //if(parseInt(subArr[j]) != 5 && parseInt(subArr[j]) != 33 && parseInt(subArr[j]) != 21 && parseInt(subArr[j]) != 8 && parseInt(subArr[j]) != 7) console.log(i + "," + j + "," + subArr[j])
     }
   }
+  
+  // Layer 1
+  
+  var lines = LAYER1.split("\n");
+  for(var i = 0; i < lines.length; i++) {
+    var subArr = lines[i].split(",");
+    for(var j = 0; j < subArr.length; j++) {
+      if(parseInt(subArr[j]) == -1) continue;
+      
+      tiles.push(new Tile(j*32, i*32, parseInt(subArr[j])), 1);
+    }
+  }
+  
+  
 }
 
 function startGame() {
