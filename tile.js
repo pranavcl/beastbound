@@ -13,6 +13,6 @@ function Tile(x, y, type) {
   this.draw = function(camera) {
     if(this.type != 5 && this.type != 33 && this.type != 21 && this.type != 8 && this.type != 7) console.log(this.x + "," + this.y + "," + this.type)
     
-    image(images.basic_tileset, this.x - camera.x, this.y - camera.y, 32, 32, parseInt(this.type%8)*BLOCK_SIZE+1, parseInt(this.type/8)*BLOCK_SIZE+1, BLOCK_SIZE-1, BLOCK_SIZE-1);
+    image(images.basic_tileset, this.x - camera.x, this.y - camera.y, BLOCK_SIZE, BLOCK_SIZE, parseInt(this.type%8)*BLOCK_SIZE, parseInt(this.type/8)*BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
   }
 }
