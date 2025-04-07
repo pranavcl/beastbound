@@ -1,4 +1,4 @@
-/* global fill rect noStroke isColliding score exp animalsKilled setAlert image images*/
+/* global fill rect noStroke isColliding score exp animalsKilled setAlert image images enemiesUnlocked*/
 
 function Rock(x, y, hspd, vspd, power, damage) {
   this.x = x;
@@ -26,6 +26,12 @@ function Rock(x, y, hspd, vspd, power, damage) {
         this.useless = true;
         
         if(obj.hp <= 0) {
+          if(obj.type === "Wild Monkey" && enemiesUnlocked < 1) enemiesUnlocked = 1;
+          if(obj.type === "Mad Camel" && enemiesUnlocked < 2) enemiesUnlocked = 2;
+          if(obj.type === "Jaguar" && enemiesUnlocked < 3) enemiesUnlocked = 3;
+          if(obj.type === "Polar Bear" && enemiesUnlocked < 4) enemiesUnlocked = 4;
+          if(obj.type === "Scorpion" && enemiesUnlocked < 5) enemiesUnlocked = 5;
+          
           gameObjects.splice(i, 1);
           score += obj.expAmt; exp += obj.expAmt;
           setAlert("KILL! +" + obj.expAmt + "EXP", 3, 4, "killAlert");

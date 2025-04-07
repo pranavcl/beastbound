@@ -8,9 +8,6 @@ function Animal(x, y, type) {
   this.y = y;
   this.hspd = 0;
   this.vspd = 0;
-  
-  this.hp = 100;
-  this.maxhp = 100;
   this.type = type;
   
   if(this.type == "Wild Monkey") {
@@ -22,6 +19,9 @@ function Animal(x, y, type) {
     this.height = 48;
     this.vision = 1000;
     this.expAmt = parseInt(5 + Math.random()*10);
+    
+    this.hp = 100;
+    this.maxhp = 100;
   }
   
   if(this.type == "Mad Camel") {
@@ -33,6 +33,9 @@ function Animal(x, y, type) {
     this.height = 48;
     this.vision = 1000;
     this.expAmt = parseInt(5 + Math.random()*10);
+    
+    this.hp = 125;
+    this.maxhp = 125;
   }
   
   if(this.type == "Jaguar") {
@@ -44,6 +47,9 @@ function Animal(x, y, type) {
     this.height = 48;
     this.vision = 1000;
     this.expAmt = parseInt(5 + Math.random()*10);
+    
+    this.hp = 150;
+    this.maxhp = 150;
   }
   
   if(this.type == "Polar Bear") {
@@ -55,6 +61,9 @@ function Animal(x, y, type) {
     this.height = 64;
     this.vision = 1000;
     this.expAmt = parseInt(5 + Math.random()*10);
+    
+    this.hp = 200;
+    this.maxhp = 200;
   }
   
   if(this.type == "Scorpion") {
@@ -66,6 +75,9 @@ function Animal(x, y, type) {
     this.height = 48;
     this.vision = 1000;
     this.expAmt = parseInt(5 + Math.random()*10);
+    
+    this.hp = 150;
+    this.maxhp = 150;
   }
   
   this.update = function(gameObjects) {

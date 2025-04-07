@@ -247,6 +247,7 @@ function keyReleased(event) {
       keys.enter = false;
       break;
     case 69: //e
+      if(!paused)
       crafting.craft(player);
       break;
     case 16: // shift
@@ -255,6 +256,30 @@ function keyReleased(event) {
     case 27:
       paused = !paused;
       break;
+    case 49: // 1
+      if(!paused)
+        player.weapon = "Hands";
+        break;
+    case 50: // 2
+      if(!paused && weaponsUnlocked >= 1)
+        player.weapon = "Basic Slingshot";
+        break; 
+    case 51: // 3
+      if(!paused && weaponsUnlocked >= 2)
+        player.weapon = "Improved Slingshot";
+        break;
+    case 52: //4
+      if(!paused && weaponsUnlocked >= 3)
+        player.weapon = "Pump-Action Slingshot";
+        break;
+    case 53: //5
+      if(!paused && weaponsUnlocked >= 4)
+        player.weapon = "Rock Thrower";
+        break;
+    case 54: //6
+      if(!paused && weaponsUnlocked >= 5)
+        player.weapon = "Rock Minigun";
+        break;
   }
 }
 
