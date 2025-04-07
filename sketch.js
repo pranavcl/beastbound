@@ -69,6 +69,8 @@ function preload(){
   images.rock2 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/throwingrock2.png?v=1744062693432");
   images.rock3 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/throwingrock3.png?v=1744062704747");
   
+  images.berry = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/berry.png?v=1744063300874");
+  
   images.rocks = [images.rock1, images.rock2, images.rock3];
   
   images.resources = [images.timber, images.leaf, images.leather, images.rope, images.spring, images.metal_scraps];

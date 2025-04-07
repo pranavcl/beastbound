@@ -1,4 +1,4 @@
-/* global resourceArray mouseIsPressed isInside MAP_SIZE BLOCK_SIZE stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo Resource exp*/
+/* global resourceArray mouseIsPressed isInside MAP_SIZE BLOCK_SIZE stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo Resource exp Berry*/
 
 var regionBounds = [
   [[232, 239, 409, 400]], 
@@ -206,6 +206,14 @@ function Player(x, y) {
           obj.wpncooldowntimer = 0;
         }
       }
+      
+      if(obj.id === "Berry") {
+        if(isColliding(obj, this) && this.hp <= 95) {
+          this.hp += 5;
+          gameObjects.splice(i, 1);
+          setAlert("+5 HP (consumed berry)", 1, 1, "berryAlert")
+        }
+      }
     }
     
     this.x += this.hspd;
@@ -333,4 +341,13 @@ function generateMobAmmoResource(gameObjects, player) {
     resource = new Resource(randomX, randomY, player.region+1);
   
   gameObjects.push(resource);
+  
+  var randomX = Math.floor(Math.random() * (player.regionx2 - player.regionx1 + 1)) + player.regionx1;
+  var randomY = Math.floor(Math.random() * (player.regiony2 - player.regiony1 + 1)) + player.regiony1;
+  
+  if(distance(randomX, randomY, player.x, player.y) < WINDOW_WIDTH) return;
+  
+  var berry = new Berry(randomX, randomY);
+  
+  gameObjects.push(berry);
 }
