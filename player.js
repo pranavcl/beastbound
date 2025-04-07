@@ -40,7 +40,7 @@ function Player(x, y) {
     down: false
   };
   
-  this.weapon = "Rock Minigun";
+  this.weapon = "Hands";
 
   this.update = function(gameObjects) {
     this.regiontimer++;
@@ -114,7 +114,7 @@ function Player(x, y) {
       this.wpndmg = 33;
     }
     
-    if(this.weapon === "Pump Action Slingshot") {
+    if(this.weapon === "Pump-Action Slingshot") {
       this.wpnpower = 4;
       this.wpnspeed = 12;
       this.maxspd = 5;

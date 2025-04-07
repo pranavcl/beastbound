@@ -28,6 +28,18 @@ function Crafting(x, y) {
     }
   }
   
+  /* To craft everything you need 
+  
+  10 timber
+  2 leaves
+  5 leather
+  2 rope
+  5 springs
+  5 metal scraps
+  2700 exp
+  
+  */
+  
   this.craft = function(player) {
     if(player.weapon === "Rock Minigun") return;
     
@@ -37,7 +49,63 @@ function Crafting(x, y) {
         player.inventory[1] -= 2;
         player.exp -= 200;
         
-        setAlert("")
+        setAlert("You crafted a Basic Slingshot!", 5, 15, "crafted");
+        player.weapon = "Basic Slingshot";
+      } else {
+        setAlert("You don't have sufficient materials!", 1, 2, "insufficientAlert");
+      }
+    }
+    
+    if(player.weapon === "Basic Slingshot") {
+      if(player.inventory[0] >= 3 && player.inventory[2] >= 2 && player.exp >= 300) {
+        player.inventory[0] -= 3;
+        player.inventory[2] -= 2;
+        player.exp -= 300;
+        
+        setAlert("You crafted an Improved Slingshot!", 5, 15, "crafted");
+        player.weapon = "Improved Slingshot";
+      } else {
+        setAlert("You don't have sufficient materials!", 1, 2, "insufficientAlert");
+      }
+    }
+    
+    if(player.weapon === "Improved Slingshot") {
+      if(player.inventory[0] >= 3 && player.inventory[2] >= 3 && player.inventory[3] >= 2 && player.exp >= 500) {
+        player.inventory[0] -= 3;
+        player.inventory[2] -= 3;
+        player.inventory[3] -= 2;
+        player.exp -= 500;
+        
+        setAlert("You crafted a Pump-Action Slingshot!", 5, 15, "crafted");
+        player.weapon = "Pump-Action Slingshot";
+      } else {
+        setAlert("You don't have sufficient materials!", 1, 2, "insufficientAlert");
+      }
+    }
+    
+    if(player.weapon === "Pump-Action Slingshot") {
+      if(player.inventory[0] >= 1 && player.inventory[4] >= 2 && player.exp >= 700) {
+        player.inventory[0] -= 1;
+        player.inventory[4] -= 2;
+        player.exp -= 700;
+        
+        setAlert("You crafted a Rock Thrower!", 5, 15, "crafted");
+        player.weapon = "Rock Thrower";
+      } else {
+        setAlert("You don't have sufficient materials!", 1, 2, "insufficientAlert");
+      }
+    }
+    
+    if(player.weapon === "Rock Thrower") {
+      if(player.inventory[5] >= 5 && player.inventory[4] >= 3 && player.exp >= 1000) {
+        player.inventory[5] -= 5;
+        player.inventory[4] -= 3;
+        player.exp -= 1000;
+        
+        setAlert("You crafted a Rock Minigun!", 5, 15, "crafted");
+        player.weapon = "Rock Minigun";
+      } else {
+        setAlert("You don't have sufficient materials!", 1, 2, "insufficientAlert");
       }
     }
   }

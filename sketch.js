@@ -150,6 +150,9 @@ function keyReleased(event) {
     case 13: //enter
       keys.enter = false;
       break;
+    case 69: //e
+      crafting.craft(player);
+      break;
   }
 }
 
