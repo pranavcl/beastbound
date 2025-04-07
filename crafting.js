@@ -1,12 +1,12 @@
-/*global rect fill text noStroke stroke strokeWeight textAlign CENTER LEFT BASELINE isColliding setAlert removeAlert exp weaponsUnlocked*/
+/*global textSize image images rect fill text noStroke stroke strokeWeight textAlign CENTER LEFT BASELINE isColliding setAlert removeAlert exp weaponsUnlocked BLOCK_SIZE*/
 
 var recipes = ["Basic Slingshot", "Improved Slingshot", "Pump-Action Slingshot", "Rock Thrower", "Rock Minigun"];
 
 function Crafting(x, y) {
   this.x = x;
   this.y = y;
-  this.width = 72;
-  this.height = 72;
+  this.width = BLOCK_SIZE*8;
+  this.height = BLOCK_SIZE*6;
   this.id = "Crafting";
   
   this.update = function(gameObjects, player) {
@@ -126,6 +126,13 @@ function Crafting(x, y) {
     text("Crafting\nTable", this.x - camera.x + this.width/2, this.y - camera.y + this.height/2);
     textAlign(LEFT, BASELINE);*/
     
-    image(images.crafting, this.x - camera.x, this.y - camera.y/*, BLOCK_SIZE*8, BLOCK_SIZE*2*/);
+    image(images.crafting, this.x - camera.x, this.y - camera.y, BLOCK_SIZE*8, BLOCK_SIZE*6);
+    
+    fill(0);
+    noStroke();
+    textAlign(CENTER, CENTER);
+    textSize(16);
+    text("Crafting Workshop", this.x - camera.x + this.width/2, this.y - camera.y + this.height + 16);
+    textAlign(LEFT, BASELINE);
   }
 }

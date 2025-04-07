@@ -37,7 +37,14 @@ function preload(){
   images.armor = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/armor.png?v=1744050838731");
   images.stamina = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/stamina%20(2).png?v=1744052712136");
   images.exp = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/exp.png?v=1744052992524");
+  
   images.crafting = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Craft_workshop.png?v=1744054391156");
+  
+  images.bunch1 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/bunch%20of%20rock1.png?v=1744054803120");
+  images.bunch2 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/bunch%20of%20rock2.png?v=1744054810094");
+  images.bunch3 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/bunch%20of%20rock3.png?v=1744054817088");
+  
+  images.bunch = [images.bunch1, images.bunch2, images.bunch3];
 }
 
 function generateMap() {
@@ -72,9 +79,9 @@ function startGame() {
   
   gameObjects.push(ammo);
   //gameObjects.push(resource);
-  gameObjects.push(crafting);
   //gameObjects.push(animal);
   gameObjects.push(player);
+  gameObjects.push(crafting);
   gameObjects.push(camera);
   
   ALERTS = [{msg: "WASD to move, LMB to shoot, SHIFT to sprint", timer: 0, expiry: 3, priority: 1, id: "tips"}];
