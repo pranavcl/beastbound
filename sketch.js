@@ -1,4 +1,4 @@
-/* global distance WINDOW_WIDTH BLOCK_SIZE noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE BASIC_MAP Tile*/
+/* global color lerpColor map distance WINDOW_WIDTH BLOCK_SIZE noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE BASIC_MAP Tile*/
 
 var player, camera, ammo, crafting, alert, resource;
 
@@ -206,6 +206,30 @@ function draw() {
     noStroke();
     textSize(14);
     text("X: " + player.x + " | Y: " + player.y + "\nRegion: " + player.region + " (" + regionArray[player.region] + ")" + "\n\nEXP: " + exp + "\nHP: " + player.hp + "\nArmor: " + player.armor + "\nStamina: " + parseInt(player.stamina) + "\n\nWeapon: " + player.weapon + "\nWeapon Ammo: " + player.wpnammo + ((player.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + player.wpnpower + "\nWeapon Speed: " + player.wpnspeed + "\nWeapon Cooldown: " + player.wpncooldown + "\nWeapon Damage: " + player.wpndmg, 10, 20);
+    
+
+    noStroke();
+    fill(0);
+    rect(BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*4, BLOCK_SIZE*12, BLOCK_SIZE*1.5);
+    
+    var green = color("#7DDA58");
+    var yellow = color("#FFDE59");
+    var red = color("#E4080A");
+
+    var healthPercentage = player.hp / 100;
+    var currentColor;
+
+    if (player.hp > 50) {
+      currentColor = lerpColor(yellow, green, map(player.hp, 51, 100, 0, 1));
+    } else {
+      currentColor = lerpColor(red, red, map(player.hp, 0, 50, 0, 1));
+    }
+    
+    fill(currentColor);
+    rect(BLOCK_SIZE*2 + 4, WINDOW_HEIGHT - BLOCK_SIZE*4 + 4, (player.hp/100)*(BLOCK_SIZE*12) - 8, BLOCK_SIZE*1.5 - 8);
+    
+    fill(0);
+    textSize(16);
     
     var inventory = "Inventory\n\n";
     
