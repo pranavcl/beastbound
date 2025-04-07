@@ -83,7 +83,12 @@ function startGame() {
 
 function cleanup() {
   for(var i = 0; i < gameObjects.length; i++) {
-    
+    if(gameObjects[i].type === "Throwing Rock" && gameObjects[i].moving === false)
+      gameObjects.splice(i, 1);
+  }
+  
+  if(gameObjects.length > 200) {
+    gameObjects.splice(99,199);
   }
 }
 

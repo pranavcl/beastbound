@@ -42,8 +42,8 @@ function Rock(x, y, hspd, vspd, power, damage) {
     this.hspd *= 0.98 + this.power*0.001;
     this.vspd *= 0.98 + this.power*0.001;
 
-    if(this.hspd < 0.5 && this.hspd > 0.5) this.hspd = 0;
-    if(this.vspd < 0.5 && this.vspd > 0.5) this.vspd = 0;
+    if(this.hspd < 0.1 && this.hspd > -0.1) this.hspd = 0;
+    if(this.vspd < 0.1 && this.vspd > -0.1) this.vspd = 0;
 
     if(this.hspd == 0 && this.vspd == 0) this.moving = false;
   }
