@@ -1,4 +1,4 @@
-/* global mouseIsPressed isInside MAP_SIZE BLOCK_SIZE stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo Resource exp*/
+/* global resourceArray mouseIsPressed isInside MAP_SIZE BLOCK_SIZE stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo Resource exp*/
 
 var regionBounds = [
   [[221, 218, 431, 413]], 
@@ -117,7 +117,7 @@ function Player(x, y) {
     if(this.weapon === "Pump-Action Slingshot") {
       this.wpnpower = 4;
       this.wpnspeed = 12;
-      this.maxspd = 5;
+      this.maxspd = 20;
       this.wpncooldown = 0.5;
       this.wpndmg = 33;
     }
@@ -177,6 +177,7 @@ function Player(x, y) {
         if(isColliding(obj, this)) {
           this.inventory[obj.type]++;
           gameObjects.splice(i, 1);
+          setAlert("+1 " + resourceArray[obj.type], 1, 2, "resourceAlert");
         }
       }
       
@@ -234,7 +235,7 @@ function shootBullet(player, gameObjects, camera) {
   if(player.wpncooldowntimer < frameRate() * player.wpncooldown)
     return;
   
-  if(player.wpnammo <= 0) {
+  if(player.wpnammo <= 0 || (player.weapon === "Pump-Action Slingshot" && player.wpnammo < 3)) {
     setAlert("You are out of ammo!", 0.5, 10, "outOfAmmoAlert");
     return;
   }
@@ -249,16 +250,26 @@ function shootBullet(player, gameObjects, camera) {
   if (length !== 0) {
     const hspeed = (dx / length) * maxSpd;
     const vspeed = (dy / length) * maxSpd;
-
-    var rock = new Rock(player.x + player.width/2, player.y + player.height/2, hspeed, vspeed, player.wpnpower, player.wpndmg);
-    gameObjects.push(rock);
+    
+    if(player.weapon === "Pump-Action Slingshot") {
+      var rock1 = new Rock(player.x + player.width/2, player.y + player.height/2, hspeed, vspeed, player.wpnpower, player.wpndmg);
+      var rock2 = new Rock(player.x + player.width/2, player.y + player.height/2, hspeed+1, vspeed+1, player.wpnpower, player.wpndmg);
+      var rock3 = new Rock(player.x + player.width/2, player.y + player.height/2, hspeed-1, vspeed-1, player.wpnpower, player.wpndmg);
+      gameObjects.push(rock1);
+      gameObjects.push(rock2);
+      gameObjects.push(rock3);
+      player.wpnammo -= 3;
+    } else {
+      var rock = new Rock(player.x + player.width/2, player.y + player.height/2, hspeed, vspeed, player.wpnpower, player.wpndmg);
+      gameObjects.push(rock);
+      player.wpnammo--;
+    }
     
     score++; exp++;
     rocksThrown++;
   }
   
   player.wpncooldowntimer = 0;
-  player.wpnammo--;
 }
 
 function generateMobAmmoResource(gameObjects, player) {
