@@ -8,3 +8,4 @@ Final todo list
 - Splash screen
 - Spawn berries for increasing HP
 - Add sprinting, stamina, stamina bar
+- Add alerts for picking up resources
