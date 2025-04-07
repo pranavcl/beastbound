@@ -208,7 +208,9 @@ function draw() {
     fill(0);
     noStroke();
     textSize(14);
-    text("X: " + player.x + " | Y: " + player.y + "\nRegion: " + player.region + " (" + regionArray[player.region] + ")" + "\n\nEXP: " + exp + "\nHP: " + player.hp + "\nArmor: " + player.armor + "\nStamina: " + parseInt(player.stamina) + "\n\nWeapon: " + player.weapon + "\nWeapon Ammo: " + player.wpnammo + ((player.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + player.wpnpower + "\nWeapon Speed: " + player.wpnspeed + "\nWeapon Cooldown: " + player.wpncooldown + "\nWeapon Damage: " + player.wpndmg, 10, 20);
+    // text("X: " + player.x + " | Y: " + player.y + "\nRegion: " + player.region + " (" + regionArray[player.region] + ")" + "\n\nEXP: " + exp + "\nHP: " + player.hp + "\nArmor: " + player.armor + "\nStamina: " + parseInt(player.stamina) + "\n\nWeapon: " + player.weapon + "\nWeapon Ammo: " + player.wpnammo + ((player.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + player.wpnpower + "\nWeapon Speed: " + player.wpnspeed + "\nWeapon Cooldown: " + player.wpncooldown + "\nWeapon Damage: " + player.wpndmg, 10, 20);
+    text("X: " + player.x + " | Y: " + player.y + "\nRegion: " + player.region + " (" + regionArray[player.region] + ")" + "\n\nWeapon: " + player.weapon + "\nWeapon Ammo: " + player.wpnammo + ((player.wpnammo <= 0) ? "  (YOU'RE OUT OF AMMO!)" : "") + "\nWeapon Power: " + player.wpnpower + "\nWeapon Speed: " + player.wpnspeed + "\nWeapon Cooldown: " + player.wpncooldown + "\nWeapon Damage: " + player.wpndmg, 10, 20);
+
     
     // DRAW EXP TEXT
     
@@ -223,9 +225,9 @@ function draw() {
     
     noStroke();
     fill(0);
-    rect(BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*6, BLOCK_SIZE*12, BLOCK_SIZE*1.5);
+    rect(BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*6, BLOCK_SIZE*12, BLOCK_SIZE);
     
-    image(images.heart, 8, WINDOW_HEIGHT - BLOCK_SIZE*6, BLOCK_SIZE*1.5, BLOCK_SIZE*1.5);
+    image(images.heart, 8, WINDOW_HEIGHT - BLOCK_SIZE*6 - 8, BLOCK_SIZE*1.5, BLOCK_SIZE*1.5);
     
     var green = color("#7DDA58");
     var yellow = color("#FFDE59");
@@ -241,26 +243,26 @@ function draw() {
     }
     
     fill(currentColor);
-    rect(BLOCK_SIZE*2 + 4, WINDOW_HEIGHT - BLOCK_SIZE*6 + 4, (player.hp/100)*(BLOCK_SIZE*12) - 8, BLOCK_SIZE*1.5 - 8);
+    rect(BLOCK_SIZE*2 + 4, WINDOW_HEIGHT - BLOCK_SIZE*6 + 4, (player.hp/100)*(BLOCK_SIZE*12) - 8, BLOCK_SIZE - 8);
     
     // DRAW ARMOR BAR
     
     noStroke();
     fill(0);
-    rect(BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*4, BLOCK_SIZE*12, BLOCK_SIZE*1.5);
+    rect(BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*3, BLOCK_SIZE*12, BLOCK_SIZE);
     
-    image(images.armor, 8, WINDOW_HEIGHT - BLOCK_SIZE*4, BLOCK_SIZE*1.5, BLOCK_SIZE*1.5);
+    image(images.armor, 8, WINDOW_HEIGHT - BLOCK_SIZE*3 - 8, BLOCK_SIZE*1.5, BLOCK_SIZE*1.5);
     
     fill("#FFFFFF");
-    rect(BLOCK_SIZE*2 + 4, WINDOW_HEIGHT - BLOCK_SIZE*4 + 4, (player.armor != 0) ? ((player.armor/100)*(BLOCK_SIZE*12) - 8) : 0, BLOCK_SIZE*1.5 - 8);
+    rect(BLOCK_SIZE*2 + 4, WINDOW_HEIGHT - BLOCK_SIZE*3 + 4, (player.armor != 0) ? ((player.armor/100)*(BLOCK_SIZE*12) - 8) : 0, BLOCK_SIZE - 8);
     
     // DRAW STAMINA BAR
     
     noStroke();
     fill(0);
-    rect(BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*2, BLOCK_SIZE*12, BLOCK_SIZE*1.5);
+    rect(BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE - 8, BLOCK_SIZE*12, BLOCK_SIZE);
     fill("#81E4DA");
-    rect(BLOCK_SIZE*2 + 4, WINDOW_HEIGHT - BLOCK_SIZE*2 + 4, (player.stamina/100)*(BLOCK_SIZE*12) - 8, BLOCK_SIZE*1.5 - 8);
+    rect(BLOCK_SIZE*2 + 4, WINDOW_HEIGHT - BLOCK_SIZE - 4, (player.stamina/100)*(BLOCK_SIZE*12) - 8, BLOCK_SIZE - 8);
     
     fill(0);
     textSize(18);
