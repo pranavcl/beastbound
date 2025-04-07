@@ -160,9 +160,6 @@ function mouseClicked(event) {
 
 function draw() {
   update();
-  
-  if(player.weapon === "Rock Minigun")
-      shootBullet(gameObjects, player, camera);
 
   if(gameState == "game") {
     background(0);

@@ -231,9 +231,6 @@ function Player(x, y) {
 }
 
 function shootBullet(player, gameObjects, camera) {
-  if(player.weapon === "Rock Minigun" && !mouseIsPressed)
-    return;
-  
   if(player.wpncooldowntimer < frameRate() * player.wpncooldown)
     return;
   
