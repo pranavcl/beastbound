@@ -45,10 +45,10 @@ function Player(x, y) {
     
     // World Boundary check
     
-    if(this.x < -((MAP_SIZE*BLOCK_SIZE)/2)) this.x = -((MAP_SIZE*BLOCK_SIZE)/2);
-    if(this.x > ((MAP_SIZE*BLOCK_SIZE)/2)) this.x = ((MAP_SIZE*BLOCK_SIZE)/2);
-    if(this.y < -((MAP_SIZE*BLOCK_SIZE)/2)) this.y = -((MAP_SIZE*BLOCK_SIZE)/2);
-    if(this.y > ((MAP_SIZE*BLOCK_SIZE)/2)) this.y = ((MAP_SIZE*BLOCK_SIZE)/2);
+    if(this.x < 0) this.x = 0;
+    if(this.x > (MAP_SIZE*BLOCK_SIZE)) this.x = (MAP_SIZE*BLOCK_SIZE);
+    if(this.y < 0) this.y = 0;
+    if(this.y > (MAP_SIZE*BLOCK_SIZE)) this.y = (MAP_SIZE*BLOCK_SIZE);
     
     this.isMoving = (this.hspd !== 0 || this.vspd !== 0);
     

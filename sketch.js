@@ -1,4 +1,4 @@
-/* global distance WINDOW_WIDTH noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE BASIC_MAP Tile*/
+/* global distance WINDOW_WIDTH BLOCK_SIZE noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE BASIC_MAP Tile*/
 
 var player, camera, ammo, crafting, alert, resource;
 
@@ -47,8 +47,8 @@ function startGame() {
   gameObjects = [];
   tiles = [];
   
-  player = new Player(WINDOW_WIDTH/2 - 24, WINDOW_HEIGHT/2 - 24);
-  camera = new Camera(0, 0);
+  player = new Player(330*BLOCK_SIZE, 317*BLOCK_SIZE);
+  camera = new Camera(player.x - WINDOW_WIDTH/2 + 24, player.y - WINDOW_HEIGHT/2 + 24);
   
   //animal = new Animal(0, 0, "Wild Monkey");
   ammo = new Ammo(100, 600);
@@ -162,10 +162,10 @@ function draw() {
   update();
 
   if(gameState == "game") {
-    background(WINDOW_COLOR);
+    background(0);
 
     for(var i = 0; i < tiles.length; i++) {
-      if(tiles[i].x - camera.x >= 0 && tiles[i].x - camera.x <= WINDOW_WIDTH && tiles[i].y - camera.y >= 0 && tiles[i].y - camera.y <= WINDOW_HEIGHT)
+      if(tiles[i].x - camera.x >= -BLOCK_SIZE && tiles[i].x - camera.x <= WINDOW_WIDTH + BLOCK_SIZE && tiles[i].y - camera.y >= -BLOCK_SIZE && tiles[i].y - camera.y <= WINDOW_HEIGHT + BLOCK_SIZE)
         tiles[i].draw(camera);
     }
     

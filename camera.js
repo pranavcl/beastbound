@@ -23,8 +23,8 @@ function Camera(x, y) {
     
     if((!this.keys.up && !this.keys.down) || (this.keys.up && this.keys.down)) this.vspd = 0;
     
-    if(player.x <= -((MAP_SIZE*BLOCK_SIZE)/2) || player.x > ((MAP_SIZE*BLOCK_SIZE)/2)) this.hspd = 0;
-    if(player.y <= -((MAP_SIZE*BLOCK_SIZE)/2) || player.y > ((MAP_SIZE*BLOCK_SIZE)/2)) this.vspd = 0;
+    if(player.x <= 0 || player.x > (MAP_SIZE*BLOCK_SIZE)) this.hspd = 0;
+    if(player.y <= 0 || player.y > (MAP_SIZE*BLOCK_SIZE)) this.vspd = 0;
     
     this.x += this.hspd;
     this.y += this.vspd;
