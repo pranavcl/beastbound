@@ -10,6 +10,8 @@ var gameOver = new GameOver();
 var regionArray = ["Plains", "Desert", "Forest", "Tundra", "Underworld"];
 var inventoryArray = ["Timber", "Leaves", "Leather", "Rope", "Springs", "Metal Scraps"];
 
+var paused = false;
+
 var keys = {
   left: false,
   right: false,
@@ -181,6 +183,9 @@ function keyReleased(event) {
     case 16: // shift
       keys.shift = false;
       break;
+    case 27:
+      paused = !paused;
+      break;
   }
 }
 
@@ -221,8 +226,8 @@ function draw() {
     stroke(0);
     strokeWeight(2);
     fill(255);
-    text("EXP: " + exp, BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*5.5);
-    image(images.exp, 8, WINDOW_HEIGHT - BLOCK_SIZE*2 - 4, BLOCK_SIZE*1.5, BLOCK_SIZE*1.5)
+    text("LEVEL: " + parseInt(score/100 + 1) + " | EXP: " + exp, BLOCK_SIZE*2, WINDOW_HEIGHT - BLOCK_SIZE*5.5);
+    image(images.exp, 8, WINDOW_HEIGHT - BLOCK_SIZE*6.5, BLOCK_SIZE*1.5, BLOCK_SIZE*1.5)
 
     // DRAW HEALTH BAR
     

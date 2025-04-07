@@ -42,7 +42,7 @@ function Player(x, y) {
     down: false
   };
   
-  this.weapon = "Pump-Action Slingshot";
+  this.weapon = "Hands";
 
   this.update = function(gameObjects) {
     this.regiontimer++;
