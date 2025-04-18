@@ -102,6 +102,12 @@ function preload(){
   mySounds.getting_hit = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/getting_hit.wav?v=1744965938631");
   mySounds.hitting_animal = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/hitting_animal.mp3?v=1744966006286");
   mySounds.killing_animal = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/killing_animal.mp3?v=1744966031169");
+  
+  mySounds.grassWalk = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/walking_grass.mp3?v=1744966711383");
+  mySounds.desertWalk = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/sand-walk-106366.mp3?v=1744966746577");
+  mySounds.snowWalk = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/walking_on_snow.mp3?v=1744966773707");
+  mySounds.underworldWalk = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/walking_underworld.mp3?v=1744966795382");
+  
   mySounds.bgm = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/s1.wav?v=1744966171225");
 }
 

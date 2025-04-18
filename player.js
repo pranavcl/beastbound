@@ -27,6 +27,8 @@ function Player(x, y) {
   this.wpnammo = 0;
   this.inventory = [0, 0, 0, 0, 0, 0];
   
+  this.walksoundtimer = 0;
+  
   this.region = 0;
   this.regiontimer = 0;
   this.regioncooldown = 5;
@@ -34,6 +36,8 @@ function Player(x, y) {
   this.regiony1 = 0;
   this.regionx2 = 0;
   this.regiony2 = 0;
+  
+  this.walkSounds = [mySounds.grassWalk, mySounds.desertWalk, mySounds.grassWalk, mySounds.snowWalk, mySounds.underworldWalk];
   
   this.keys = {
     left: false,
@@ -46,10 +50,16 @@ function Player(x, y) {
 
   this.update = function(gameObjects) {
     this.regiontimer++;
+    this.walksoundtimer++;
     
     if(this.regiontimer > this.regioncooldown*frameRate()) {
       generateMobAmmoResource(gameObjects, this);
       this.regiontimer = 0;
+    }
+    
+    if(this.walksoundtimer > 3*frameRate()) {
+      this.walkSounds[this.region].play();
+      this.walksoundtimer = 0;
     }
     
     // World Boundary check
