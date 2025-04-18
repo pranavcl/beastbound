@@ -1,0 +1,20 @@
+body {
+  background-color: #000000;
+  display: flex;             
+  justify-content: center;   
+  align-items: center;      
+  height: 100vh;             
+  margin: 0;             
+  overflow: hidden;         
+}
+
+#p5_loading {
+  color: #ffffff;
+  font-family: sans-serif;
+}
+
+canvas {
+  width: auto;             
+  height: auto;          
+  border: 1px solid #000000; 
+}
