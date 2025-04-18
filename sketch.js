@@ -97,6 +97,12 @@ function preload(){
   mySounds.pause = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/ui_switching_options.mp3?v=1744067811849");
   mySounds.crafting = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/crafting_sound.mp3?v=1744965542753");
   mySounds.rock_pickup = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/picking_rocks.mp3?v=1744965696795");
+  mySounds.item_pickup = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Item%20Pick%20up.mp3?v=1744965735684");
+  mySounds.rock_throw = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/throw_stone.wav?v=1744965866405");
+  mySounds.getting_hit = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/getting_hit.wav?v=1744965938631");
+  mySounds.hitting_animal = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/hitting_animal.mp3?v=1744966006286");
+  mySounds.killing_animal = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/killing_animal.mp3?v=1744966031169");
+  mySounds.bgm = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/s1.wav?v=1744966171225");
 }
 
 function generateMap() {
@@ -191,6 +197,9 @@ function setup() {
   var font = loadFont("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Inter_18pt-Regular.ttf?v=1743851672546");
   textFont(font);
   
+  mySounds.bgm.setLoop(true);
+  mySounds.bgm.play();
+  
   setInterval(cleanup, 1000*60);
 }
 
@@ -214,6 +223,10 @@ function update() {
 }
 
 function keyPressed(event) {
+  if(!mySounds.bgm.isPlaying()) {
+    mySounds.bgm.play();
+  }
+  
   keys.pressed = true;
   
   switch(event.keyCode) {

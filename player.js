@@ -199,6 +199,8 @@ function Player(x, y) {
           this.inventory[obj.type]++;
           gameObjects.splice(i, 1);
           setAlert("+1 " + resourceArray[obj.type], 1, 2, "resourceAlert");
+          
+          mySounds.item_pickup.play();
         }
       }
       
@@ -206,6 +208,8 @@ function Player(x, y) {
         if(isColliding(obj, this) && obj.wpncooldowntimer > (obj.wpncooldown * frameRate())) {
           this.hp -= obj.wpndmg;
           obj.wpncooldowntimer = 0;
+          
+          mySounds.getting_hit.play();
         }
       }
       
@@ -296,6 +300,8 @@ function shootBullet(player, gameObjects, camera) {
     
     score++; exp++;
     rocksThrown++;
+    
+    mySounds.rock_throw.play();
   }
   
   player.wpncooldowntimer = 0;

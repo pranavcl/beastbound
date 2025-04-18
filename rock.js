@@ -1,4 +1,4 @@
-/* global fill rect noStroke isColliding score exp animalsKilled setAlert image images enemiesUnlocked*/
+/* global mySounds fill rect noStroke isColliding score exp animalsKilled setAlert image images enemiesUnlocked*/
 
 function Rock(x, y, hspd, vspd, power, damage) {
   this.x = x;
@@ -36,9 +36,13 @@ function Rock(x, y, hspd, vspd, power, damage) {
           score += obj.expAmt; exp += obj.expAmt;
           setAlert("KILL! +" + obj.expAmt + "EXP", 3, 4, "killAlert");
           animalsKilled++;
+          
+          mySounds.killing_animal.play();
         }
         else {
           score++;
+          
+          mySounds.hitting_animal.play();
         }
       }
     }
