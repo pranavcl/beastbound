@@ -1,4 +1,4 @@
-/* global sounds loadSound LAYERS CENTER image color lerpColor map distance WINDOW_WIDTH BLOCK_SIZE noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE BASIC_MAP Tile*/
+/* global mySounds soundFormats loadSound LAYERS CENTER image color lerpColor map distance WINDOW_WIDTH BLOCK_SIZE noStroke stroke fill strokeWeight rect loadImage createCanvas background Player Animal Camera Rock mouseX mouseY shootBullet Ammo gameState frameRate text textSize GameOver animalsKilled score rocksThrown weaponsUnlocked enemiesUnlocked maxArmor frameCount, Crafting WINDOW_WIDTH WINDOW_HEIGHT WINDOW_COLOR Alert ALERTS images loadFont textFont exp Resource textAlign LEFT RIGHT BASELINE BASIC_MAP Tile*/
 
 var player, camera, ammo, crafting, alert, resource;
 
@@ -93,7 +93,8 @@ function preload(){
   
   // ================ SOUNDS ================
   
-  // mySounds.pause = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/ui_switching_options.mp3?v=1744067811849");
+  soundFormats("mp3", "wav");
+  mySounds.pause = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/ui_switching_options.mp3?v=1744067811849");
 }
 
 function generateMap() {
@@ -263,7 +264,7 @@ function keyReleased(event) {
       break;
     case 27:
       paused = !paused;
-      // mySounds.pause.play();
+      mySounds.pause.play();
       break;
     case 49: // 1
       if(!paused)

@@ -30,6 +30,7 @@ var BLOCK_SIZE = 32;
 var ALERTS = [{msg: "WASD to move, LMB to shoot", timer: 0, expiry: 3, priority: 1, id: "tips"}];
 
 var images = {};
+var mySounds = {};
 
 function setAlert(msg, exp, priority, id) {  
   for(var i = 0; i < ALERTS.length; i++)
