@@ -95,6 +95,8 @@ function preload(){
   
   soundFormats("mp3", "wav");
   mySounds.pause = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/ui_switching_options.mp3?v=1744067811849");
+  mySounds.crafting = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/crafting_sound.mp3?v=1744965542753");
+  mySounds.rock_pickup = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/picking_rocks.mp3?v=1744965696795");
 }
 
 function generateMap() {

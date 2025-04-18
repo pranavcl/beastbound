@@ -1,4 +1,4 @@
-/*global textSize image images rect fill text noStroke stroke strokeWeight textAlign CENTER LEFT BASELINE isColliding setAlert removeAlert exp weaponsUnlocked BLOCK_SIZE*/
+/*global mySounds textSize image images rect fill text noStroke stroke strokeWeight textAlign CENTER LEFT BASELINE isColliding setAlert removeAlert exp weaponsUnlocked BLOCK_SIZE*/
 
 var recipes = ["Basic Slingshot", "Improved Slingshot", "Pump-Action Slingshot", "Rock Thrower", "Rock Minigun"];
 
@@ -52,6 +52,8 @@ function Crafting(x, y) {
         setAlert("You crafted a Basic Slingshot!", 5, 15, "crafted");
         weaponsUnlocked=1;
         player.weapon = "Basic Slingshot";
+        
+        mySounds.crafting.play();
       } else {
         setAlert("You don't have sufficient materials!", 1, 10, "insufficientAlert");
       }
@@ -66,6 +68,8 @@ function Crafting(x, y) {
         setAlert("You crafted an Improved Slingshot!", 5, 15, "crafted");
         weaponsUnlocked=2;
         player.weapon = "Improved Slingshot";
+        
+        mySounds.crafting.play();
       } else {
         setAlert("You don't have sufficient materials!", 1, 10, "insufficientAlert");
       }
@@ -81,6 +85,8 @@ function Crafting(x, y) {
         setAlert("You crafted a Pump-Action Slingshot!", 5, 15, "crafted");
         weaponsUnlocked=3;
         player.weapon = "Pump-Action Slingshot";
+        
+        mySounds.crafting.play();
       } else {
         setAlert("You don't have sufficient materials!", 1, 10, "insufficientAlert");
       }
@@ -95,6 +101,8 @@ function Crafting(x, y) {
         setAlert("You crafted a Rock Thrower!", 5, 15, "crafted");
         weaponsUnlocked=4;
         player.weapon = "Rock Thrower";
+        
+        mySounds.crafting.play();
       } else {
         setAlert("You don't have sufficient materials!", 1, 10, "insufficientAlert");
       }
@@ -109,6 +117,8 @@ function Crafting(x, y) {
         setAlert("You crafted a Rock Minigun!", 5, 15, "crafted");
         weaponsUnlocked=5;
         player.weapon = "Rock Minigun";
+        
+        mySounds.crafting.play();
       } else {
         setAlert("You don't have sufficient materials!", 1, 10, "insufficientAlert");
       }

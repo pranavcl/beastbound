@@ -1,4 +1,4 @@
-/* global resourceArray mouseIsPressed isInside MAP_SIZE BLOCK_SIZE stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo Resource exp Berry*/
+/* global mySounds resourceArray mouseIsPressed isInside MAP_SIZE BLOCK_SIZE stroke fill strokeWeight rect createCanvas background loadImage image noStroke text mouseX mouseY Rock frameRate isColliding frameRate gameState score rocksThrown maxArmor timePassed timePassedMins timePassedSecs frameCount setAlert removeAlert images Animal WINDOW_WIDTH distance Ammo Resource exp Berry*/
 
 var regionBounds = [
   [[232, 239, 409, 400]], 
@@ -189,6 +189,8 @@ function Player(x, y) {
           setAlert("+" + rocks + " rocks", 1, 1, "rocksAlert");
           removeAlert("outOfAmmoAlert");
           score += 3; exp += 3;
+          
+          mySounds.rock_pickup.play();
         }
       }
       
