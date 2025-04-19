@@ -202,7 +202,7 @@ function setup() {
   var ctx = cnv.drawingContext;
   ctx.willReadFrequently = true;
   frameRate(60);
-  startGame();
+  gameState = "start";
   
   var font = loadFont("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Inter_18pt-Regular.ttf?v=1743851672546");
   textFont(font);
@@ -228,10 +228,6 @@ function update() {
 }
 
 function keyPressed(event) {
-  if(!mySounds.bgm.isPlaying()) {
-    mySounds.bgm.play();
-  }
-  
   keys.pressed = true;
   
   switch(event.keyCode) {
@@ -315,14 +311,24 @@ function keyReleased(event) {
 
 
 function mouseClicked(event) {
-  if(!paused)
+  if(gameState == "start") {
+    startGame();
+  }
+  
+  if(!paused && gameState == "game")
     shootBullet(player, gameObjects, camera);
 }
 
 function draw() {
   update();
   
-  
+  if(gameState == "start") {
+    background("#54426B");
+    fill(255);
+    textSize(25);
+    textAlign(CENTER, CENTER);
+    text("Click here to start game", 960/2, 720/2);
+  }
 
   if(gameState == "game") {
     background(255);
