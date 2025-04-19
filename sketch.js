@@ -145,6 +145,10 @@ function generateMap() {
 }
 
 function startGame() {
+  mySounds.bgm.setLoop(true);
+  mySounds.bgm.play();
+  
+  setInterval(cleanup, 1000*60);
   gameObjects = [];
   tiles = [];
   
@@ -202,11 +206,6 @@ function setup() {
   
   var font = loadFont("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Inter_18pt-Regular.ttf?v=1743851672546");
   textFont(font);
-  
-  mySounds.bgm.setLoop(true);
-  mySounds.bgm.play();
-  
-  setInterval(cleanup, 1000*60);
 }
 
 function update() {
@@ -322,6 +321,8 @@ function mouseClicked(event) {
 
 function draw() {
   update();
+  
+  
 
   if(gameState == "game") {
     background(255);
