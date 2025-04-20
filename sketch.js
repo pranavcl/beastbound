@@ -145,8 +145,10 @@ function generateMap() {
 }
 
 function startGame() {
-  mySounds.bgm.setLoop(true);
-  mySounds.bgm.play();
+  if(!mySounds.bgm.isPlaying()) {
+    mySounds.bgm.setLoop(true);
+    mySounds.bgm.play();
+  }
   
   setInterval(cleanup, 1000*60);
   gameObjects = [];
