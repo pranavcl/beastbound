@@ -15,8 +15,8 @@ function Player(x, y) {
   this.id = "Player";
   this.facing = "forward"; // "forward", "left", "right", "backward"
   this.isMoving = false;
-  this.width = 48;
-  this.height = 48;
+  this.width = 64;
+  this.height = 64;
   this.hspd = 0;
   this.vspd = 0;
   this.hp = 100;
