@@ -24,18 +24,18 @@ var keys = {
 
 function preload(){
   // ================ IMAGES ================
-  
+
   images.kenny_sf = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_stand_forward.png?1743844513814");
   images.kenny_sb = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_stand_backward.png?1743844502575");
   images.kenny_sr = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_stand_right.png?1743844523089");
   images.kenny_sl = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_stand_left.png?1743844518440");
-  
+
   images.kenny_wf = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_walking_forward.gif?1743847448200");
   images.kenny_wl = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_walking_left.gif?1743847458033");
   images.kenny_wr = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_walking_right.gif?1743847463340");
   images.kenny_wb = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Kenny_walking_backward.gif?1743847437329");
   images.monkey_anim = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/goofy_monkey.gif?1743849538046");
-  
+
   images.basic_tileset = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/basic_tileset.png?v=1744007138775");
   images.layer1_tileset = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Tileset1.png?v=1744055725350");
   images.layer2_tileset = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Tileset2.png?v=1744055733709");
@@ -43,56 +43,56 @@ function preload(){
   images.layer4_tileset = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Tileset4.png?v=1744055747586");
   images.layer5_tileset = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Tileset5.png?v=1744055754827");
   images.layer6_tileset = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/tileset6.png?v=1744055761217");
-  
+
   images.heart = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/heart.png?v=1744050629874");
   images.armor = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/armor.png?v=1744050838731");
   images.stamina = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/stamina%20(2).png?v=1744052712136");
   images.exp = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/exp.png?v=1744052992524");
-  
+
   images.crafting = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Craft_workshop.png?v=1744054391156");
-  
+
   images.bunch1 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/bunch%20of%20rock1.png?v=1744054803120");
   images.bunch2 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/bunch%20of%20rock2.png?v=1744054810094");
   images.bunch3 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/bunch%20of%20rock3.png?v=1744054817088");
-  
+
   images.map00 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/00.png?v=1744059476759");
   images.map01 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/01.png?v=1744059491538");
   images.map10 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/10.png?v=1744059501470");
   images.map11 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/11.png?v=1744059511489");
-  
+
   images.bunch = [images.bunch1, images.bunch2, images.bunch3];
-  
+
   images.timber = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Timber.png?v=1744062077580");
   images.leaf = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Leaf.png?v=1744062086291");
   images.leather = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Leather.png?v=1744062094723");
   images.rope = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/rope.png?v=1744062580516");
   images.spring = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Spring.png?v=1744062101140");
   images.metal_scraps = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/metal_scraps.png?v=1744062107999");
-  
+
   images.rock1 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/throwingrock.png?v=1744062684109");
   images.rock2 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/throwingrock2.png?v=1744062693432");
   images.rock3 = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/throwingrock3.png?v=1744062704747");
-  
+
   images.berry = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/berry.png?v=1744063300874");
-  
+
   images.rocks = [images.rock1, images.rock2, images.rock3];
-  
+
   images.resources = [images.timber, images.leaf, images.leather, images.rope, images.spring, images.metal_scraps];
-  
+
   images.camel_right = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/camel_right.png?v=1744064594405");
   images.camel_left = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/camel_left.png?v=1744064602054");
-  
+
   images.jaguar_right = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/jaguar_right.png?v=1744064940820");
   images.jaguar_left = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/jaguar_left.png?v=1744064931914");
-  
+
   images.bear_right = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Polarbear_right.gif?v=1744065209055");
   images.bear_left = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Polarbear_left.gif?v=1744065229511");
-  
+
   images.scorpion_right = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Scorpian_right.gif?v=1744065277090");
   images.scorpion_left = loadImage("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/Scorpian_left.gif?v=1744065281453");
-  
+
   // ================ SOUNDS ================
-  
+
   soundFormats("mp3", "wav");
   mySounds.pause = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/ui_switching_options.mp3?v=1744067811849");
   mySounds.crafting = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/crafting_sound.mp3?v=1744965542753");
@@ -102,12 +102,12 @@ function preload(){
   mySounds.getting_hit = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/getting_hit.wav?v=1744965938631");
   mySounds.hitting_animal = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/hitting_animal.mp3?v=1744966006286");
   mySounds.killing_animal = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/killing_animal.mp3?v=1744966031169");
-  
+
   mySounds.grassWalk = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/walking_grass.mp3?v=1744966711383");
   mySounds.desertWalk = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/sand-walk-106366.mp3?v=1744966746577");
   mySounds.snowWalk = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/walking_on_snow.mp3?v=1744966773707");
   mySounds.underworldWalk = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/walking_underworld.mp3?v=1744966795382");
-  
+
   mySounds.bgm = loadSound("https://cdn.glitch.global/6f4cb5b2-120d-4c59-81e1-521a2ce6d9ee/s1.wav?v=1744966171225");
 }
 
